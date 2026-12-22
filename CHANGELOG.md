@@ -96,7 +96,7 @@ full documentation, and nothing else. No new parameter. Nothing of it has run on
 - **What has run live and what has not** is said where a reader works from it: the cycle side by
   side, `-RenameOld`, `-DrainSeconds`, a deployment from an export, override columns, the settings
   file, `-Pick`, vault names, extra Admin UI users and the import into another appliance are marked
-  not yet proven, and `docs/NOT-YET-PROVEN.md` lists them in a table of their own.
+  not yet proven, and `NOT-YET-PROVEN.md` lists them in a table of their own.
 - **The README** is written for somebody who meets the tool for the first time: what it does, what it
   needs, the install, a first run which only reads, the workbook, one command per task, what protects
   the fleet, and a table leading into the guide. It held the notes of thirty earlier versions before
@@ -129,14 +129,20 @@ full documentation, and nothing else. No new parameter. Nothing of it has run on
 - **Download ZIP gives the package alone.** **Code**, then **Download ZIP** gave the whole
   repository: the tests, the source of the script, the build tools and the companion tools beside
   the package. A `.gitattributes` file now leaves everything out of the archives GitHub makes but
-  the thirteen files of the package: the script, `README.md`, the guide in three forms, the
+  the eleven files of the package: the script, `README.md`, the guide (Markdown and PDF), the
   workbook template (`.xlsx` and `.csv`), `SECURITY.md`, `CHANGELOG.md`, `LICENSE`,
-  `docs/NOT-YET-PROVEN.md`, `PACKAGE.txt` and `SHA256SUMS.txt`. The same holds for the source
+  `NOT-YET-PROVEN.md` and `SHA256SUMS.txt`. The same holds for the source
   archives of a release. A file added to the repository later stays out until it is let in by name.
-- **The zip of a release holds the same thirteen files.** It carried the offline tests too.
+- **The Word form of the guide is on the GitHub page only.** `Getting-Started.docx` is not part of
+  a download; the PDF and the Markdown hold the same text.
+- **The zip of a release holds the same eleven files.** It carried the offline tests too.
   `tools/New-UagPackage.ps1 -IncludeTests` still builds a folder with them.
-- **`SHA256SUMS.txt` and `PACKAGE.txt` name the files of a download**, so every line can be checked
-  in one; `.github/SHA256SUMS-source.txt` has the hash of every other file of the repository.
+- **`NOT-YET-PROVEN.md` stands next to the script.** It was in a folder `docs/` of its own, so a
+  download is one flat folder now; the messages of the script and the guide name it there.
+- **`PACKAGE.txt` is gone.** It repeated the version and the file list, which the script and
+  `SHA256SUMS.txt` hold.
+- **`SHA256SUMS.txt` names the files of a download**, so every line can be checked in one;
+  `.github/SHA256SUMS-source.txt` has the hash of every other file of the repository.
 - **The guide and the README** say where the tests, the source and the companion tools are (a clone
   of the repository). Step 5 of the short path and section 3.4 check the files of a download with
   one command, where they ran the tests; Pester is needed for the tests alone.
@@ -236,7 +242,7 @@ What this version holds:
 - **Records:** a run folder per run with a state file per appliance, `results.csv`,
   `results.json`, `summary.txt`, `console.log` and `errors.log`.
 - **The guide** (`GETTING-STARTED.md`, with Word and PDF forms), the customer README and security
-  page, and `docs/NOT-YET-PROVEN.md`, the readings of OVF Tool, the
+  page, and `NOT-YET-PROVEN.md`, the readings of OVF Tool, the
   deployment package and the vSphere API no run on a real system has confirmed yet, each with what
   would prove it.
 - **Two companion tools** under `companions/`, the source of the code lifted by copy into the

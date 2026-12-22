@@ -150,7 +150,7 @@ function Complete-UagExportIni {
     #   already. A value there is left empty, with a warning naming the key.
     # - enabledAdvancedFeatures, the advanced features somebody switched on: the
     #   system settings report them, the builder writes the key empty, and which
-    #   words the first boot takes there is not proven (docs/NOT-YET-PROVEN.md,
+    #   words the first boot takes there is not proven (NOT-YET-PROVEN.md,
     #   1122-10). Nothing is written; a warning names them.
     # Returns OsCompliance ('true', 'false' or '' for not known), Changed (the
     # keys written) and Warning and Note, the line for each kind ('' for none),

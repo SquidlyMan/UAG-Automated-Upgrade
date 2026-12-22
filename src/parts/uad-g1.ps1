@@ -1406,7 +1406,7 @@ function Get-UagPreparedIni {
                     # An edge service naming the compliance check provider this section defines
                     # ([Horizon] endpointComplianceCheckProvider) would name a provider the new
                     # appliance does not hold. What the appliance does then is not known (not
-                    # verified in the lab, docs/NOT-YET-PROVEN.md), so the row is refused in the dry run.
+                    # verified in the lab, NOT-YET-PROVEN.md), so the row is refused in the dry run.
                     $users = @(Get-UagComplianceProviderUsers -Ini $ini -Section ([string]$s))
                     if (Add-UagPreparedDrop -Work $work -Section ([string]$s) -Reason "no credentials file for the Workspace ONE Intelligence settings '$n' ($off)") {
                         $leftOff = $true
@@ -2834,7 +2834,7 @@ function Get-UagPlanNameScope {
     # --vmFolder, lines 146 and 440 to 441), else at the top of the datacenter
     # its target names, and its --powerOffTarget --overwrite (lines 218 and
     # 220) concern a VM of the name in this folder: read from the stock script
-    # and the OVF Tool options, not verified live (docs/NOT-YET-PROVEN.md,
+    # and the OVF Tool options, not verified live (NOT-YET-PROVEN.md,
     # 117-1). The INI is Plan.Ini, the INI the child receives (the parse of
     # the prepared text: the NewName cell, the override columns and the fill
     # of a placement included). The folder is resolved with the calls
@@ -2843,7 +2843,7 @@ function Get-UagPlanNameScope {
     # walked once; an empty folder is the top of the datacenter. Every doubt
     # leaves the scope unknown, and the name is then checked in the whole
     # vCenter, as through 0.11.6: a vCenter answering under /rest (vSphere
-    # 6.5 to 6.7, its filter not proven, docs/NOT-YET-PROVEN.md, 113-8), a
+    # 6.5 to 6.7, its filter not proven, NOT-YET-PROVEN.md, 113-8), a
     # target naming no datacenter, a resolver state other than found, a found
     # path written with an empty part, two datacenters or two folders of one
     # segment whose names differ in letter case only (how OVF Tool matches a

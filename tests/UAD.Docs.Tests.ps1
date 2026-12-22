@@ -168,7 +168,7 @@ Describe 'The README and the section numbers of the documents (0.11.22)' {
     It 'every section number the documents name is a section of the guide' {
         $have = @([regex]::Matches($script:GuideText, '(?m)^#{2,3} (\d+(?:\.\d+)?)\.? ') | ForEach-Object { $_.Groups[1].Value })
         $have.Count | Should -BeGreaterThan 60
-        $bad = foreach ($n in 'README.md', 'GETTING-STARTED.md', 'SECURITY.md', 'docs/NOT-YET-PROVEN.md') {
+        $bad = foreach ($n in 'README.md', 'GETTING-STARTED.md', 'SECURITY.md', 'NOT-YET-PROVEN.md') {
             $path = Get-DocPath $n
             if (-not $path) { "$n is missing"; continue }
             $text = [IO.File]::ReadAllText($path) -replace "`r`n", "`n"

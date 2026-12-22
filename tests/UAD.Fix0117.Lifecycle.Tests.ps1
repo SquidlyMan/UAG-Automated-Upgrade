@@ -124,7 +124,7 @@ Describe 'Find-UagDeployedVm: the VM of a deployment told apart by its id' {
         @($fd.Excluded | ForEach-Object { "$($_.vm): $($_.why)" }) | Should -Be @('vm-1: listed under the name before the launch')
         Set-Vc117 -Vms @{ 'vm-2' = (Vm 'X' 'POWERED_ON' 'group-v21') }
         $r = Find 'X' @{ Seen = (Seen @('vm-2') @('vm-2')) }
-        $r.How | Should -Be 'replaced' -Because 'OVF Tool was told to replace vm-2, and whether --overwrite keeps the id is not yet proven (docs/NOT-YET-PROVEN.md, 117-1)'
+        $r.How | Should -Be 'replaced' -Because 'OVF Tool was told to replace vm-2, and whether --overwrite keeps the id is not yet proven (NOT-YET-PROVEN.md, 117-1)'
         $r.Vm.vm | Should -Be 'vm-2'
         $n = Find 'X' @{ Seen = (Seen @('vm-2')) }
         $n.Absent | Should -BeTrue; $n.Vm | Should -BeNullOrEmpty
@@ -345,7 +345,7 @@ Describe 'The restore' {
         $null = . { Invoke-UagInPlaceRestore -Plan $q.Plan -Context (New-Ctx $q.Run) -State (Get-St $q) } 6>$null
         $d = (Get-St $q).steps.restore.detail
         # 0.11.7: under the same name outside the folder, neither "deleted by" nor "nothing deletes".
-        $d | Should -Match ([regex]::Escape("the old VM 'UAG5' (vm-5) sat outside the folder of its replacement under the same name and is no longer in vCenter: OVF Tool may replace a VM of the name outside its --vmFolder after all (docs/NOT-YET-PROVEN.md, 117-1), or it was removed by hand"))
+        $d | Should -Match ([regex]::Escape("the old VM 'UAG5' (vm-5) sat outside the folder of its replacement under the same name and is no longer in vCenter: OVF Tool may replace a VM of the name outside its --vmFolder after all (NOT-YET-PROVEN.md, 117-1), or it was removed by hand"))
         $d | Should -Not -Match 'deleted by ovftool'
         $d | Should -Not -Match 'nothing of this run deletes'
     }
@@ -466,7 +466,7 @@ Describe 'The VMs kept outside the folder, read after the child (Test-UagKeptVms
         $script:UagLaunchStop | Should -Be $d
         $w = @(Get-UagWhatFailedLines -Standings @([pscustomobject]@{ Name = 'UAG5'; Standing = 'done' }) -Mode 'Cycle' -RunDir $p.Run -Width 100 -NoResume)
         (Flat ($w | ForEach-Object Text)) | Should -Match ([regex]::Escape('UAG5: a VM kept outside the folder of its new VM is gone, changed or not readable after the child'))
-        (Flat ($w | ForEach-Object Text)) | Should -Match ([regex]::Escape('Removed or changed by OVF Tool: the reading of --overwrite the folder check rests on does not hold (docs/NOT-YET-PROVEN.md, 117-1)'))
+        (Flat ($w | ForEach-Object Text)) | Should -Match ([regex]::Escape('Removed or changed by OVF Tool: the reading of --overwrite the folder check rests on does not hold (NOT-YET-PROVEN.md, 117-1)'))
     }
     It 'a session refused: the VMs are not known to be there, so the step fails and the launches stop' {
         Set-Vc117 -Vms @{}

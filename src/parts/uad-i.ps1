@@ -232,7 +232,7 @@ function Find-UagPlanVm {
 function Test-UagReplacedUnderOldId {
     # 0.11.7. In place
     # under the old VM's own name with -AllowOverwrite, OVF Tool may keep the
-    # id of the VM it replaces (docs/NOT-YET-PROVEN.md, 117-1), so the VM told apart
+    # id of the VM it replaces (NOT-YET-PROVEN.md, 117-1), so the VM told apart
     # past a child may carry the old VM's id. The untouched old VM reads the
     # same way: before the child it is the only VM of the name, and its id is
     # among the replaceable ids of the record nameSeen. So the VM under the
@@ -381,7 +381,7 @@ function Resolve-UagCycleHealthProbe {
     # appliance and the 503 of the old one came from whatever the URL names:
     # the old appliance was quiesced on a 200 the new one never gave. How a
     # UAG takes a full URL in healthCheckUrl is not known (no appliance on
-    # record holds one; docs/NOT-YET-PROVEN.md has the open row), so the host of such
+    # record holds one; NOT-YET-PROVEN.md has the open row), so the host of such
     # a setting is never trusted to be the appliance. A value starting with
     # http:// or https:// which is no URL this script can read gives the
     # default with a reason. Check 6 and the way into service of a Deploy
@@ -1687,7 +1687,7 @@ function Invoke-UagInPlaceLaunchGuard {
 function Test-UagKeptVms {
     # The check after a child (0.11.7). The per-folder rule rests on one reading not verified live:
     # OVF Tool's --overwrite leaves a VM of the name outside its --vmFolder
-    # alone (docs/NOT-YET-PROVEN.md, 117-1). So after the verdict of every child
+    # alone (NOT-YET-PROVEN.md, 117-1). So after the verdict of every child
     # whose record nameSeen keeps VMs outside the folder each of them is read
     # by its id. All present and as they were: the step untouched ok, one
     # line. One gone: the step untouched failed naming it, and
@@ -1925,7 +1925,7 @@ function Invoke-UagInPlaceRestore {
             # deletion is either OVF Tool reaching outside its --vmFolder after all or a hand in vCenter.
             $how = if ($replacedInPlace) { "no longer exists as the rollback: ovftool --overwrite replaced it under the same name and kept its id, which the replacement carries now" }
                    elseif ($twinAtLaunch -and $inT -ne 'no') { 'no longer exists (deleted by ovftool --overwrite under the same name)' }
-                   elseif ($twinAtLaunch) { 'sat outside the folder of its replacement under the same name and is no longer in vCenter: OVF Tool may replace a VM of the name outside its --vmFolder after all (docs/NOT-YET-PROVEN.md, 117-1), or it was removed by hand (the tasks and events of vCenter name who removed it)' }
+                   elseif ($twinAtLaunch) { 'sat outside the folder of its replacement under the same name and is no longer in vCenter: OVF Tool may replace a VM of the name outside its --vmFolder after all (NOT-YET-PROVEN.md, 117-1), or it was removed by hand (the tasks and events of vCenter name who removed it)' }
                    else { 'is no longer in vCenter (nothing of this run deletes a VM there; the tasks and events of vCenter name who removed it)' }
             $detail = "the old VM '$oldName' ($oldId) $how and the replacement '$($Plan.VmName)' is $newState; the rollback is the export under export/$name/ deployed with the previous OVA, or -Resume to deploy the replacement again"
             $lines.Add("[action needed] $detail")

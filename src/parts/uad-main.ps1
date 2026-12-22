@@ -267,7 +267,7 @@ function Show-Help {
         'appliance has a uagName, an ip0 or an ip1 to compare, the import is refused ' +
         'too, unless the switch is given (0.11.22). The import of a cycle into its new ' +
         'appliance has run on a live system; an import with -AllowCrossAppliance is ' +
-        'not yet proven in the lab (docs/NOT-YET-PROVEN.md): use it on a sacrificial ' +
+        'not yet proven in the lab (NOT-YET-PROVEN.md): use it on a sacrificial ' +
         'appliance first, with its console at hand.')
     Write-UiSection 'WHAT THE IMPORT DOES NOT CARRY'
     Write-UiText ('The interface certificates and their private keys, PFX material, keytabs, ' +
@@ -402,7 +402,7 @@ function Show-Help {
         'itself, on whatever machine it is opened. When a part of the export of an ' +
         'appliance could not be read, -SaveBaseline keeps the baseline it had and ' +
         'names the part (0.11.22). Not yet proven in the lab: no appliance has ' +
-        'been deployed from the INI of an export (docs/NOT-YET-PROVEN.md); the ' +
+        'been deployed from the INI of an export (NOT-YET-PROVEN.md); the ' +
         'first one belongs on a sacrificial appliance.')
     Write-UiText ('A cycle deploys what its dry run showed: the INI of the baseline. Its ' +
         'own export of the old appliance, made as its first step, stays the ' +
@@ -577,7 +577,7 @@ function Show-Help {
         'record in state/<Name>.json. -ManualCutover leaves both states alone for an ' +
         'operator who moves the pool by hand. Not yet proven in the lab: a cycle ' +
         'side by side, the default of this mode, and its cut-over ' +
-        '(docs/NOT-YET-PROVEN.md); the cycle in place has run on live systems. Run ' +
+        '(NOT-YET-PROVEN.md); the cycle in place has run on live systems. Run ' +
         'the first one on a sacrificial pair.')
     Write-UiSection 'IN PLACE'
     Write-UiText ('-InPlace replaces an appliance on its own addresses under a new VM name, for ' +
@@ -648,7 +648,7 @@ function Show-Help {
         'suffixed name and the row reads action needed with both names. The vCenter ' +
         'account needs the privilege Virtual machine > Edit inventory > Rename. ' +
         '-RenameOld and -AllowOverwrite exclude each other. Not yet proven in the ' +
-        'lab (docs/NOT-YET-PROVEN.md).')
+        'lab (NOT-YET-PROVEN.md).')
     Write-UiText ('The guard before a launch (0.10.0, with or without -RenameOld). uagdeploy.ps1 ' +
         'starts OVF Tool with --powerOffTarget --overwrite, so a VM holding the ' +
         'INI''s name would be deleted. Right before each child starts, the name is ' +
@@ -873,7 +873,7 @@ function Show-Help {
         'the values of its run first, and the file wins over the default. The ' +
         'plan lists every value the file gave under Defaults from <file>, the ' +
         'names of vault secrets not shown. The settings file and the grid of ' +
-        '-Pick are not yet proven on a live system (docs/NOT-YET-PROVEN.md). ' +
+        '-Pick are not yet proven on a live system (NOT-YET-PROVEN.md). ' +
         'A vault name of the file is read only ' +
         'where a row needs its secret, and one this computer cannot read is ' +
         'asked for on a console instead. A value of the file sets off no ' +

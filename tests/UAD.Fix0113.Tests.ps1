@@ -2,7 +2,7 @@
 # the new appliance goes to the same location in vCenter as
 # the one it replaces. The discovery read the datacenter, the cluster, the host, the
 # datastore and the port groups, and no VM folder. Three calls of the vSphere
-# Automation API are new (docs/NOT-YET-PROVEN.md, 113-1 and 113-3): the VM
+# Automation API are new (NOT-YET-PROVEN.md, 113-1 and 113-3): the VM
 # folder at the top of a datacenter, the folders inside a folder, and whether
 # a folder holds a VM. These tests pin the shapes the code was written for,
 # with a stand-in folder tree which answers both ways a vCenter may read 'a VM

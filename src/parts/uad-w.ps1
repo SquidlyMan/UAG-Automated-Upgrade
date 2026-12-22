@@ -305,7 +305,7 @@ function Get-UiBrowseAppleScript {
     # The AppleScript of the macOS dialog: 'choose file' or 'choose folder',
     # the answer as a POSIX path. The title, the extensions and the start
     # folder are AppleScript text literals (a backslash and a double quote
-    # escaped). Not yet proven (docs/NOT-YET-PROVEN.md: the Browse windows).
+    # escaped). Not yet proven (NOT-YET-PROVEN.md: the Browse windows).
     param([Parameter(Mandatory)][ValidateSet('File', 'Folder')][string]$Kind, [string]$Title, [string[]]$Extensions = @(), [string]$StartDir)
     $q = { param([string]$s) '"' + ($s -replace '[\r\n]+', ' ').Replace('\', '\\').Replace('"', '\"') + '"' }
     $text = if ($Kind -eq 'Folder') { 'choose folder' } else { 'choose file' }
@@ -380,7 +380,7 @@ function Show-UiBrowseWindows {
     # dialogs need a single-threaded apartment thread and the console's thread
     # is not one. A hidden, topmost owner form puts the dialog in front of the
     # console window in every host (the shape of UAG-Replace; not yet proven
-    # on PowerShell 7: docs/NOT-YET-PROVEN.md). Returns the path, or '' when
+    # on PowerShell 7: NOT-YET-PROVEN.md). Returns the path, or '' when
     # the dialog is closed without a choice. Throws when the dialog cannot
     # open.
     param([Parameter(Mandatory)][ValidateSet('File', 'Folder')][string]$Kind, [string]$Title, [string]$Filter, [string]$StartDir)
@@ -1643,7 +1643,7 @@ function Test-UagOldVmSuffix {
     # the reason in a few words. The rename is confirmed by reading the name
     # back and comparing it as written, and vCenter stores '/', '\' and '%'
     # of a name in an escaped form, so these three are refused (the escaping
-    # is not yet proven: docs/NOT-YET-PROVEN.md). The length of the whole
+    # is not yet proven: NOT-YET-PROVEN.md). The length of the whole
     # name is judged per row by the vCenter lookup.
     param([AllowNull()][AllowEmptyString()][string]$Suffix)
     if ([string]::IsNullOrWhiteSpace($Suffix)) { return 'it is empty, so the old VM would keep its name' }

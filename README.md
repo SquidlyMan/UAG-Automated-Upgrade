@@ -303,8 +303,12 @@ run was canceled.
 
 ## Documentation
 
-The guide comes in three forms with the same content: [Markdown](GETTING-STARTED.md) for reading on
-GitHub, [PDF](Getting-Started.pdf) and [Word](Getting-Started.docx).
+The guide comes in three forms with the same content:
+
+- [Markdown](GETTING-STARTED.md), for reading on GitHub
+- [PDF](Getting-Started.pdf)
+- [Word](https://github.com/SquidlyMan/UAG-Automated-Upgrade/blob/main/Getting-Started.docx), on the
+  GitHub page only: **not part of the ZIP download**
 
 | Topic | Section of the guide |
 |---|---|
@@ -334,7 +338,7 @@ time.
 Not yet on a live system: the cycle side by side, `-RenameOld`, a deployment straight from an
 export, override columns, credentials from a vault, the run by questions from start to end, vCenter
 6.5 to 6.7, Linux as the computer which deploys, and the changes of 0.11.22.
-[docs/NOT-YET-PROVEN.md](docs/NOT-YET-PROVEN.md) is the whole list, with what would prove each
+[NOT-YET-PROVEN.md](NOT-YET-PROVEN.md) is the whole list, with what would prove each
 point. Each of these belongs on a test appliance first.
 
 ## What is in the download
@@ -343,18 +347,18 @@ point. Each of these belongs on a test appliance first.
 |---|---|
 | `UAG-Automated-Deploy.ps1` | The script. |
 | `README.md` | This page. |
-| `GETTING-STARTED.md`, `Getting-Started.pdf`, `Getting-Started.docx` | The full guide in three forms. |
+| `GETTING-STARTED.md`, `Getting-Started.pdf` | The full guide, as Markdown and as PDF. |
 | `uags-template.xlsx`, `uags-template.csv` | The workbook template, for Excel and as plain text. |
 | `SECURITY.md` | What the script does with passwords, its known limits, how to report a finding. |
-| `docs/NOT-YET-PROVEN.md` | What no live run has proven yet. |
+| `NOT-YET-PROVEN.md` | What no live run has proven yet. |
 | `CHANGELOG.md` | The changes of each release. |
 | `LICENSE` | The MIT License, with the unsupported-tool and trademark statement. |
-| `PACKAGE.txt`, `SHA256SUMS.txt` | The version, and the hash of every file. |
+| `SHA256SUMS.txt` | The hash of every file, to check the download. |
 
 Omnissa's deployment package, the OVA and OVF Tool are not in it: they come from their vendors.
 
-The repository on GitHub also shows the source, the tests and the build tools. No run needs them,
-and **Download ZIP** leaves them out.
+The repository on GitHub also shows the Word form of the guide (`Getting-Started.docx`), the source,
+the tests and the build tools. No run needs them, and **Download ZIP** leaves them out.
 
 ## For contributors
 

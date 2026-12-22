@@ -583,7 +583,7 @@ function Test-UiInteractive {
     # The -NonInteractive switch is honored for the console host only: an
     # editor's own host (the PowerShell extension of Visual Studio Code starts
     # pwsh with -NonInteractive and answers Read-Host itself) stays a console
-    # a person can answer at. Not proven on such a host: docs/NOT-YET-PROVEN.md.
+    # a person can answer at. Not proven on such a host: NOT-YET-PROVEN.md.
     if ([string]$Host.Name -eq 'ConsoleHost' -and (Test-UiNonInteractiveHost)) { return $false }
     return [Environment]::UserInteractive
 }
@@ -2234,7 +2234,7 @@ function Get-UiBrowseAppleScript {
     # The AppleScript of the macOS dialog: 'choose file' or 'choose folder',
     # the answer as a POSIX path. The title, the extensions and the start
     # folder are AppleScript text literals (a backslash and a double quote
-    # escaped). Not yet proven (docs/NOT-YET-PROVEN.md: the Browse windows).
+    # escaped). Not yet proven (NOT-YET-PROVEN.md: the Browse windows).
     param([Parameter(Mandatory)][ValidateSet('File', 'Folder')][string]$Kind, [string]$Title, [string[]]$Extensions = @(), [string]$StartDir)
     $q = { param([string]$s) '"' + ($s -replace '[\r\n]+', ' ').Replace('\', '\\').Replace('"', '\"') + '"' }
     $text = if ($Kind -eq 'Folder') { 'choose folder' } else { 'choose file' }
@@ -2309,7 +2309,7 @@ function Show-UiBrowseWindows {
     # dialogs need a single-threaded apartment thread and the console's thread
     # is not one. A hidden, topmost owner form puts the dialog in front of the
     # console window in every host (the shape of UAG-Replace; not yet proven
-    # on PowerShell 7: docs/NOT-YET-PROVEN.md). Returns the path, or '' when
+    # on PowerShell 7: NOT-YET-PROVEN.md). Returns the path, or '' when
     # the dialog is closed without a choice. Throws when the dialog cannot
     # open.
     param([Parameter(Mandatory)][ValidateSet('File', 'Folder')][string]$Kind, [string]$Title, [string]$Filter, [string]$StartDir)
@@ -3572,7 +3572,7 @@ function Test-UagOldVmSuffix {
     # the reason in a few words. The rename is confirmed by reading the name
     # back and comparing it as written, and vCenter stores '/', '\' and '%'
     # of a name in an escaped form, so these three are refused (the escaping
-    # is not yet proven: docs/NOT-YET-PROVEN.md). The length of the whole
+    # is not yet proven: NOT-YET-PROVEN.md). The length of the whole
     # name is judged per row by the vCenter lookup.
     param([AllowNull()][AllowEmptyString()][string]$Suffix)
     if ([string]::IsNullOrWhiteSpace($Suffix)) { return 'it is empty, so the old VM would keep its name' }
@@ -3733,7 +3733,7 @@ function Test-UagFolderOwnerOnly {
     # The folders above it are not judged. -OnWindows and -OnMacOS are the
     # handles of the tests. Since 0.11.20 the Windows and the macOS branches
     # run on the runners of the CI; a resume on an administrator's computer
-    # is still to be seen (docs/NOT-YET-PROVEN.md).
+    # is still to be seen (NOT-YET-PROVEN.md).
     param([AllowNull()][AllowEmptyString()][string]$Path, [bool]$OnWindows = [bool]$IsWindows, [bool]$OnMacOS = [bool]$IsMacOS)
     try {
         if ([string]::IsNullOrWhiteSpace($Path) -or -not (Test-Path -LiteralPath $Path -PathType Container)) { return $false }
@@ -6247,7 +6247,7 @@ function Get-CertRaw {
     # GET /v1/config/certs/ssl/<entity> returns the public chain as a bare
     # string (Save-RawChain's note). The Content-Type is not pinned here: a
     # JSON body is parsed (a JSON string literal yields the text), any other
-    # body is returned as text. docs/NOT-YET-PROVEN.md lists the live shape as owed.
+    # body is returned as text. NOT-YET-PROVEN.md lists the live shape as owed.
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', 'Token', Justification = 'signature parity with the Certificate Manager')]
     param([string] $Token, [string] $TargetEntity)
     $r = Invoke-UagLiftedGet -Path "v1/config/certs/ssl/$TargetEntity" -Accept 'application/json, text/plain, */*' -ExpectContentType ''
@@ -9613,7 +9613,7 @@ function Get-UagNameSeenRecord {
 function Get-UagNameRuleClosedReason {
     # 0.11.7: the per-folder rule of a name rests on one
     # reading not verified live (OVF Tool's --overwrite leaves a VM of the
-    # name outside its --vmFolder alone, docs/NOT-YET-PROVEN.md, 117-1), and the
+    # name outside its --vmFolder alone, NOT-YET-PROVEN.md, 117-1), and the
     # stop of the check after a child (Test-UagKeptVms) lives in one process
     # only. So a run folder whose step untouched of any row reads failed (a
     # VM kept outside the folder of a new VM gone, changed or not readable
@@ -10452,7 +10452,7 @@ function Get-UagWhatFailedLines {
         # vCenter (Get-UagNameRuleClosedReason), so the resume never rests on the reading again.
         $byHand = if ($rowsLeft) { 'Removed by hand, or not readable for a while: resume (the command below); the rows not launched go on, and the resume judges every name of this run on the whole vCenter, as through 0.11.6, so a row whose name a VM in another folder holds is refused then until it gets a name no other VM of vCenter carries.' }
                   else { 'Every row of the run is done, so nothing is left to resume.' }
-        & $item 'Next:' "check in vCenter who removed or changed the VM (its tasks and events name it). $byHand Removed or changed by OVF Tool: the reading of --overwrite the folder check rests on does not hold (docs/NOT-YET-PROVEN.md, 117-1); stop, report it, and until it is settled give each new VM a name no other VM of vCenter carries."
+        & $item 'Next:' "check in vCenter who removed or changed the VM (its tasks and events name it). $byHand Removed or changed by OVF Tool: the reading of --overwrite the folder check rests on does not hold (NOT-YET-PROVEN.md, 117-1); stop, report it, and until it is settled give each new VM a name no other VM of vCenter carries."
     }
     if ($never.Count -gt 0) {
         if ($out.Count -gt 0) { & $add 'blank' '' }
@@ -10949,7 +10949,7 @@ function Complete-UagExportIni {
     #   already. A value there is left empty, with a warning naming the key.
     # - enabledAdvancedFeatures, the advanced features somebody switched on: the
     #   system settings report them, the builder writes the key empty, and which
-    #   words the first boot takes there is not proven (docs/NOT-YET-PROVEN.md,
+    #   words the first boot takes there is not proven (NOT-YET-PROVEN.md,
     #   1122-10). Nothing is written; a warning names them.
     # Returns OsCompliance ('true', 'false' or '' for not known), Changed (the
     # keys written) and Warning and Note, the line for each kind ('' for none),
@@ -12114,7 +12114,7 @@ function Test-UagAddressInUse {
 # login, per 'host:port' in lower case: 'api' (vSphere 7 and 8, the vSphere
 # Automation API under /api) or 'rest' (vSphere 6.5 to 6.7, the same API
 # under /rest). A vCenter never logged in to reads as 'api'. The 6.x shapes
-# are taken from UAG-Replace and not yet proven (docs/NOT-YET-PROVEN.md,
+# are taken from UAG-Replace and not yet proven (NOT-YET-PROVEN.md,
 # 113-8). They are: the base path /rest; every list filter with the prefix
 # 'filter.'; every answer wrapped in 'value'; the hard power actions as paths
 # (/power/stop, /power/start); the session at /rest/com/vmware/cis/session.
@@ -12231,7 +12231,7 @@ function Find-UagVCenterVmInFolder {
     # list under 'value'), the matching summaries (name, vm, power_state).
     # The call of 0.11.3 (Test-UagVmInContainer -Filter folders), confirmed on
     # vSphere 8; whether 'folders=' means directly in the folder or anywhere
-    # below it is open (docs/NOT-YET-PROVEN.md, 113-3). Its URI is built here,
+    # below it is open (NOT-YET-PROVEN.md, 113-3). Its URI is built here,
     # as Find-UagVCenterVm builds its own, and it calls nothing but the
     # request guard, so a Verify worker can define it by name. A failed
     # request throws.
@@ -12257,7 +12257,7 @@ function Get-UagVCenterVmById {
     # The id-first lookup (0.10.0): GET
     # /vcenter/vm/{vm}, the VM detail, read for its name and its power state
     # (source: UAG-Replace; the placement discovery reads the same answer,
-    # docs/NOT-YET-PROVEN.md, 113-1). Returns the shape of a list
+    # NOT-YET-PROVEN.md, 113-1). Returns the shape of a list
     # summary (vm, name, power_state), so a caller treats both alike, or
     # nothing when the answer is HTTP 404: no VM holds this id any more. A VM
     # renamed by this run, or one sharing its name with another VM, is still
@@ -13228,7 +13228,7 @@ function Write-UagTranscriptExcerpt {
 #  rename of the old VM and the Workspace ONE Intelligence references (0.10.0). Function level only:
 #  the plan, the cycle and the dispatch call these. Every vCenter shape here
 #  is taken from UAG-Replace, unless its function says otherwise;
-#  docs/NOT-YET-PROVEN.md names what is not yet proven.
+#  NOT-YET-PROVEN.md names what is not yet proven.
 # =============================================================================
 
 # ---- P.1 The VM detail and the inventory lists ------------------------------
@@ -13368,7 +13368,7 @@ function Test-UagVmInContainer {
     # 0.11.3: 'folders' asks the same of one VM folder (the VM list takes the
     # filter 'folders' as it takes 'datacenters'; not in UAG-Replace, written
     # from the published list of filters, confirmed on vSphere 8:
-    # docs/NOT-YET-PROVEN.md, 113-3).
+    # NOT-YET-PROVEN.md, 113-3).
     param([string]$VcHost, [int]$Port, [string]$Token, [Parameter(Mandatory)][string]$VmName, [Parameter(Mandatory)][string]$VmId,
           [Parameter(Mandatory)][ValidateSet('datacenters', 'clusters', 'hosts', 'folders')][string]$Filter, [Parameter(Mandatory)][string]$ContainerId)
     $q = [ordered]@{ names = $VmName }
@@ -13384,7 +13384,7 @@ function Test-UagVmInContainer {
 # VM folder: a new VM so landed in the VM folder of its datacenter, whatever
 # folder the old one sat in. The three calls below are NOT in UAG-Replace.
 # They are written from the published shape of the vSphere Automation API and
-# are confirmed on vSphere 8; what is open stands in docs/NOT-YET-PROVEN.md
+# are confirmed on vSphere 8; what is open stands in NOT-YET-PROVEN.md
 # (113-1, 113-3, 113-6, 113-8). So every caller treats a failure here as 'the
 # folder is not known' and goes on as before 0.11.3:
 #   GET /vcenter/datacenter/{datacenter}            -> vm_folder, the id of
@@ -13575,13 +13575,13 @@ function Resolve-UagVcVmFolderPath {
     # Whether a VM folder path exists in one datacenter (0.11.6). The path is [General] folder of a
     # deploy INI ('Prod/UAG'), which the stock uagdeploy.ps1 hands OVF Tool
     # as --vmFolder (lines 146 and 440 to 441): a path under the VM folder of
-    # the datacenter the target names (docs/NOT-YET-PROVEN.md, 113-6). No call
+    # the datacenter the target names (NOT-YET-PROVEN.md, 113-6). No call
     # here is new. The datacenter list of 0.10.0 (Get-UagVCenterList -Kind
     # datacenter, GET /vcenter/datacenter with no filter: from UAG-Replace;
-    # confirmed on vSphere 8, docs/NOT-YET-PROVEN.md, 113-1), matched here by
+    # confirmed on vSphere 8, NOT-YET-PROVEN.md, 113-1), matched here by
     # its name, since a name filter on this list has no source on record; then
     # the two folder calls of 0.11.3, confirmed on vSphere 8
-    # (docs/NOT-YET-PROVEN.md, 113-1 and 113-3): the detail of the datacenter
+    # (NOT-YET-PROVEN.md, 113-1 and 113-3): the detail of the datacenter
     # for its vm_folder (Get-UagVcVmRootFolder) and the folders directly
     # inside one folder (Get-UagVcChildFolders, which refuses a list naming
     # the folder asked about), one part of the path at a time, each name
@@ -14088,7 +14088,7 @@ function Get-UagIniVSphereNeeds {
 # The vSphere Automation API has no rename, so -RenameOld goes through the
 # vSphere Web Services API (SOAP) at https://<vcenter>/sdk, on the managed
 # object id the REST lookup returns (vm-NNN). Shape (UAG-Replace; not yet
-# proven, docs/NOT-YET-PROVEN.md: the rename of the old VM): Content-Type
+# proven, NOT-YET-PROVEN.md: the rename of the old VM): Content-Type
 # 'text/xml; charset=utf-8', the header 'SOAPAction: urn:vim25/6.5' (6.7 in
 # UAG-Replace; 0.10.1 sends the oldest version this script supports), a SOAP
 # 1.1 envelope; RetrieveServiceContent names the session manager, Login
@@ -14136,7 +14136,7 @@ function Invoke-UagSoapRequest {
     # and may be refused there; 6.5 is the oldest generation this script talks
     # to, and later releases take the older version (vSphere keeps the earlier
     # vim25 versions). Not read from RetrieveServiceContent (its apiVersion)
-    # to keep the sequence UAG-Replace describes. docs/NOT-YET-PROVEN.md: the
+    # to keep the sequence UAG-Replace describes. NOT-YET-PROVEN.md: the
     # rename on vCenter 6.5, 6.7, 7 and 8 with this header.
     $h = @{ SOAPAction = 'urn:vim25/6.5' }
     if ($Cookies.Count -gt 0) { $h['Cookie'] = (@($Cookies.Keys | Sort-Object | ForEach-Object { "$_=$($Cookies[$_])" }) -join '; ') }
@@ -14319,7 +14319,7 @@ $script:UagIntelligenceReferenceKeys = @(
 # When a provider section is left out of the prepared INI, a key still naming
 # its provider would deploy an edge service referring to a provider the
 # appliance does not hold. What the appliance does with such a reference is
-# NOT KNOWN (never tried in the lab, docs/NOT-YET-PROVEN.md), so the preparation
+# NOT KNOWN (never tried in the lab, NOT-YET-PROVEN.md), so the preparation
 # refuses the row (Get-UagPreparedIni).
 $script:UagIntelligenceProviders = @{
     'WorkspaceONEIntelligenceRiskScoreEndpointComplianceCheckSettings' = 'Workspace_ONE_Intelligence_Risk_Score'
@@ -15827,7 +15827,7 @@ function Get-UagPreparedIni {
                     # An edge service naming the compliance check provider this section defines
                     # ([Horizon] endpointComplianceCheckProvider) would name a provider the new
                     # appliance does not hold. What the appliance does then is not known (not
-                    # verified in the lab, docs/NOT-YET-PROVEN.md), so the row is refused in the dry run.
+                    # verified in the lab, NOT-YET-PROVEN.md), so the row is refused in the dry run.
                     $users = @(Get-UagComplianceProviderUsers -Ini $ini -Section ([string]$s))
                     if (Add-UagPreparedDrop -Work $work -Section ([string]$s) -Reason "no credentials file for the Workspace ONE Intelligence settings '$n' ($off)") {
                         $leftOff = $true
@@ -17255,7 +17255,7 @@ function Get-UagPlanNameScope {
     # --vmFolder, lines 146 and 440 to 441), else at the top of the datacenter
     # its target names, and its --powerOffTarget --overwrite (lines 218 and
     # 220) concern a VM of the name in this folder: read from the stock script
-    # and the OVF Tool options, not verified live (docs/NOT-YET-PROVEN.md,
+    # and the OVF Tool options, not verified live (NOT-YET-PROVEN.md,
     # 117-1). The INI is Plan.Ini, the INI the child receives (the parse of
     # the prepared text: the NewName cell, the override columns and the fill
     # of a placement included). The folder is resolved with the calls
@@ -17264,7 +17264,7 @@ function Get-UagPlanNameScope {
     # walked once; an empty folder is the top of the datacenter. Every doubt
     # leaves the scope unknown, and the name is then checked in the whole
     # vCenter, as through 0.11.6: a vCenter answering under /rest (vSphere
-    # 6.5 to 6.7, its filter not proven, docs/NOT-YET-PROVEN.md, 113-8), a
+    # 6.5 to 6.7, its filter not proven, NOT-YET-PROVEN.md, 113-8), a
     # target naming no datacenter, a resolver state other than found, a found
     # path written with an empty part, two datacenters or two folders of one
     # segment whose names differ in letter case only (how OVF Tool matches a
@@ -20416,7 +20416,7 @@ function Invoke-UagDeployMode {
 # Manager's Get-UagAwEdgeService map (v1.06 lines 3269-3274, seen live on
 # 2606 and 2609); VIEW and WEB_REVERSE_PROXY are the 2609 guide's tables
 # (viewEdgeServiceStats, webReverseProxyStats). A node absent from the map is
-# still found when its identifier child names the service (docs/NOT-YET-PROVEN.md).
+# still found when its identifier child names the service (NOT-YET-PROVEN.md).
 $script:UagServiceNodeMap = @{
     VIEW              = @('viewEdgeServiceStats')
     WEB_REVERSE_PROXY = @('webReverseProxyStats', 'webReverseProxyEdgeServiceStats')
@@ -20613,7 +20613,7 @@ function Get-UagHealthUri {
     # The load balancer's health check: https://<ip0>/favicon.ico (the 2609
     # guide: no other URL may be used), or systemSettings.healthCheckUrl when
     # set, as a path on ip0 or as a full URL (the live shape of
-    # the setting is listed in docs/NOT-YET-PROVEN.md).
+    # the setting is listed in NOT-YET-PROVEN.md).
     param([string]$Ip0, [string]$HealthCheckUrl)
     if ([string]::IsNullOrWhiteSpace($Ip0)) { return '' }
     $hostPart = if ($Ip0 -match ':' -and -not $Ip0.StartsWith('[')) { "[$Ip0]" } else { $Ip0 }
@@ -21199,7 +21199,7 @@ function Find-UagDeployedVm {
     # --overwrite may keep it. (3) One candidate is the VM: How 'new' with a
     # record nameSeen, 'replaced' when its id is one of the replaceable ids
     # of the record (listed before the launch, the VM OVF Tool was told to
-    # replace: whether --overwrite keeps the id is item 117-1 of docs/NOT-YET-PROVEN.md),
+    # replace: whether --overwrite keeps the id is item 117-1 of NOT-YET-PROVEN.md),
     # 'only' without a record. None: Absent. (4) Several: the folder
     # of -Scope breaks the tie when exactly one of them is listed for it
     # (Find-UagVCenterVmInFolder): How 'folder'; else Doubt, and the caller
@@ -22092,7 +22092,7 @@ function Get-UagAdminIdpMetadataPlan {
     # which has it on. The guard had looked one way only: such an import
     # needs -AllowAdminSamlChange as well, and the run proves the local admin
     # login afterwards. Not yet proven: what the appliance does with
-    # the local admin when an import turns admin SAML off (docs/NOT-YET-PROVEN.md).
+    # the local admin when an import turns admin SAML off (NOT-YET-PROVEN.md).
     $plan = [pscustomobject]@{ Reason = $null; KeepLive = $false; Note = ''; EntityId = $f.EntityId; Off = $false }
     if (-not $f.Enabled) {
         if ($l.Enabled) {
@@ -22299,7 +22299,7 @@ function Import-UagSystemSsh {
     # carry. GET /v1/config/system, overlay the file's ssh* keys, PUT the
     # whole object back (a partial PUT resets allowedHostHeaderValues, as the
     # Certificate Manager found), GET again and compare the ssh* keys.
-    # The live shape of the PUT answer is not pinned (docs/NOT-YET-PROVEN.md). Returns
+    # The live shape of the PUT answer is not pinned (NOT-YET-PROVEN.md). Returns
     # Applied (key names), Diff (lines), Skipped (reason) and Files.
     param([Parameter(Mandatory)]$Auth, [Parameter(Mandatory)]$FileSettings, [Parameter(Mandatory)][string]$Dir, [Parameter(Mandatory)][string]$Stem)
     $keys = Get-UagSshKeys -Settings $FileSettings
@@ -22437,7 +22437,7 @@ function Compare-UagImportReadback {
         $diff.Add($l)
     }
     if ($ssh -gt 0) { $notes.Add("$ssh ssh* path(s) of the aggregate read back differently; they are applied and compared through /v1/config/system (the side object)") }
-    if ($sp -gt 0) { $notes.Add("$sp serviceProviderMetadataList path(s) of the aggregate read back differently: the aggregate PUT is not known to store uploaded SP metadata (docs/NOT-YET-PROVEN.md); when the target lacks them, upload the export's SAML-SP-*.xml files in the Admin UI") }
+    if ($sp -gt 0) { $notes.Add("$sp serviceProviderMetadataList path(s) of the aggregate read back differently: the aggregate PUT is not known to store uploaded SP metadata (NOT-YET-PROVEN.md); when the target lacks them, upload the export's SAML-SP-*.xml files in the Admin UI") }
     if ($adds.Count -gt 0) { $notes.Add("$($adds.Count) key(s) the appliance added with their defaults, absent from the file (settings of a newer release; nothing of the file was lost): $(@($adds | ForEach-Object { $_ -replace ': <absent> -> ', ' = ' }) -join '; ')") }
     if ($kept.Count -gt 0) {
         if ($Fresh) { $notes.Add("$($kept.Count) key(s) the new appliance held before the import (defaults of its release, or settings of its INI), absent from the file and kept: $(@($kept | ForEach-Object { $_ -replace ': <absent> -> ', ' = ' }) -join '; ')") }
@@ -22988,7 +22988,7 @@ function Invoke-UagImportMode {
 # 0.11.17 the rule stops there: Omnissa's release notes list UAG-14582 as
 # resolved in 26.09.1, and a lab appliance of 26.09.1 took the original
 # metadata in place; a fresh deployment of 26.09.1 is not yet proven in the
-# lab (docs/NOT-YET-PROVEN.md, 1116-1), so its dry run says so.
+# lab (NOT-YET-PROVEN.md, 1116-1), so its dry run says so.
 # The admin SAML login then fails while the local admin is off: a lockout.
 # Repair-UagIdpMetadata.ps1 (a companion tool) re-wraps such a certificate as CA:FALSE
 # over the SAME public key, signed by a throwaway RSA key which lives in
@@ -23375,7 +23375,7 @@ function Add-UagPreparedIdpRepair {
         try { $look = Repair-UagIdpMetadataFile -Path $sec.FullPath -InspectOnly } catch { return }
         if (-not $look.SigningNeeded) { return }
         $sw = if ($script:UagIdpRepair['Switch']) { ' -RepairIdpMetadata makes no copy for this release.' } else { '' }
-        $Work.Warnings.Add("[$($sec.Section)] metadataXmlFile ($leaf): the signing certificate of the admin IdP '$entity' is marked CA:TRUE, and the OVA is release $relFull, which takes it (UAG-14582, resolved in 26.09.1), so the metadata is deployed as it is.$sw A fresh deployment of 26.09.1 with such metadata is not yet proven in the lab (docs/NOT-YET-PROVEN.md, 1116-1): after the first boot, an admin SAML sign-in is the check, and adminreset --adminSaml on the console of the appliance is the way back.")
+        $Work.Warnings.Add("[$($sec.Section)] metadataXmlFile ($leaf): the signing certificate of the admin IdP '$entity' is marked CA:TRUE, and the OVA is release $relFull, which takes it (UAG-14582, resolved in 26.09.1), so the metadata is deployed as it is.$sw A fresh deployment of 26.09.1 with such metadata is not yet proven in the lab (NOT-YET-PROVEN.md, 1116-1): after the first boot, an admin SAML sign-in is the check, and adminreset --adminSaml on the console of the appliance is the way back.")
         return
     }
     if (-not (Test-UagIdpRepairRelease -Release $relFull)) { return }
@@ -23953,7 +23953,7 @@ function Find-UagPlanVm {
 function Test-UagReplacedUnderOldId {
     # 0.11.7. In place
     # under the old VM's own name with -AllowOverwrite, OVF Tool may keep the
-    # id of the VM it replaces (docs/NOT-YET-PROVEN.md, 117-1), so the VM told apart
+    # id of the VM it replaces (NOT-YET-PROVEN.md, 117-1), so the VM told apart
     # past a child may carry the old VM's id. The untouched old VM reads the
     # same way: before the child it is the only VM of the name, and its id is
     # among the replaceable ids of the record nameSeen. So the VM under the
@@ -24102,7 +24102,7 @@ function Resolve-UagCycleHealthProbe {
     # appliance and the 503 of the old one came from whatever the URL names:
     # the old appliance was quiesced on a 200 the new one never gave. How a
     # UAG takes a full URL in healthCheckUrl is not known (no appliance on
-    # record holds one; docs/NOT-YET-PROVEN.md has the open row), so the host of such
+    # record holds one; NOT-YET-PROVEN.md has the open row), so the host of such
     # a setting is never trusted to be the appliance. A value starting with
     # http:// or https:// which is no URL this script can read gives the
     # default with a reason. Check 6 and the way into service of a Deploy
@@ -25408,7 +25408,7 @@ function Invoke-UagInPlaceLaunchGuard {
 function Test-UagKeptVms {
     # The check after a child (0.11.7). The per-folder rule rests on one reading not verified live:
     # OVF Tool's --overwrite leaves a VM of the name outside its --vmFolder
-    # alone (docs/NOT-YET-PROVEN.md, 117-1). So after the verdict of every child
+    # alone (NOT-YET-PROVEN.md, 117-1). So after the verdict of every child
     # whose record nameSeen keeps VMs outside the folder each of them is read
     # by its id. All present and as they were: the step untouched ok, one
     # line. One gone: the step untouched failed naming it, and
@@ -25646,7 +25646,7 @@ function Invoke-UagInPlaceRestore {
             # deletion is either OVF Tool reaching outside its --vmFolder after all or a hand in vCenter.
             $how = if ($replacedInPlace) { "no longer exists as the rollback: ovftool --overwrite replaced it under the same name and kept its id, which the replacement carries now" }
                    elseif ($twinAtLaunch -and $inT -ne 'no') { 'no longer exists (deleted by ovftool --overwrite under the same name)' }
-                   elseif ($twinAtLaunch) { 'sat outside the folder of its replacement under the same name and is no longer in vCenter: OVF Tool may replace a VM of the name outside its --vmFolder after all (docs/NOT-YET-PROVEN.md, 117-1), or it was removed by hand (the tasks and events of vCenter name who removed it)' }
+                   elseif ($twinAtLaunch) { 'sat outside the folder of its replacement under the same name and is no longer in vCenter: OVF Tool may replace a VM of the name outside its --vmFolder after all (NOT-YET-PROVEN.md, 117-1), or it was removed by hand (the tasks and events of vCenter name who removed it)' }
                    else { 'is no longer in vCenter (nothing of this run deletes a VM there; the tasks and events of vCenter name who removed it)' }
             $detail = "the old VM '$oldName' ($oldId) $how and the replacement '$($Plan.VmName)' is $newState; the rollback is the export under export/$name/ deployed with the previous OVA, or -Resume to deploy the replacement again"
             $lines.Add("[action needed] $detail")
@@ -28468,7 +28468,7 @@ function Show-Help {
         'appliance has a uagName, an ip0 or an ip1 to compare, the import is refused ' +
         'too, unless the switch is given (0.11.22). The import of a cycle into its new ' +
         'appliance has run on a live system; an import with -AllowCrossAppliance is ' +
-        'not yet proven in the lab (docs/NOT-YET-PROVEN.md): use it on a sacrificial ' +
+        'not yet proven in the lab (NOT-YET-PROVEN.md): use it on a sacrificial ' +
         'appliance first, with its console at hand.')
     Write-UiSection 'WHAT THE IMPORT DOES NOT CARRY'
     Write-UiText ('The interface certificates and their private keys, PFX material, keytabs, ' +
@@ -28603,7 +28603,7 @@ function Show-Help {
         'itself, on whatever machine it is opened. When a part of the export of an ' +
         'appliance could not be read, -SaveBaseline keeps the baseline it had and ' +
         'names the part (0.11.22). Not yet proven in the lab: no appliance has ' +
-        'been deployed from the INI of an export (docs/NOT-YET-PROVEN.md); the ' +
+        'been deployed from the INI of an export (NOT-YET-PROVEN.md); the ' +
         'first one belongs on a sacrificial appliance.')
     Write-UiText ('A cycle deploys what its dry run showed: the INI of the baseline. Its ' +
         'own export of the old appliance, made as its first step, stays the ' +
@@ -28778,7 +28778,7 @@ function Show-Help {
         'record in state/<Name>.json. -ManualCutover leaves both states alone for an ' +
         'operator who moves the pool by hand. Not yet proven in the lab: a cycle ' +
         'side by side, the default of this mode, and its cut-over ' +
-        '(docs/NOT-YET-PROVEN.md); the cycle in place has run on live systems. Run ' +
+        '(NOT-YET-PROVEN.md); the cycle in place has run on live systems. Run ' +
         'the first one on a sacrificial pair.')
     Write-UiSection 'IN PLACE'
     Write-UiText ('-InPlace replaces an appliance on its own addresses under a new VM name, for ' +
@@ -28849,7 +28849,7 @@ function Show-Help {
         'suffixed name and the row reads action needed with both names. The vCenter ' +
         'account needs the privilege Virtual machine > Edit inventory > Rename. ' +
         '-RenameOld and -AllowOverwrite exclude each other. Not yet proven in the ' +
-        'lab (docs/NOT-YET-PROVEN.md).')
+        'lab (NOT-YET-PROVEN.md).')
     Write-UiText ('The guard before a launch (0.10.0, with or without -RenameOld). uagdeploy.ps1 ' +
         'starts OVF Tool with --powerOffTarget --overwrite, so a VM holding the ' +
         'INI''s name would be deleted. Right before each child starts, the name is ' +
@@ -29074,7 +29074,7 @@ function Show-Help {
         'the values of its run first, and the file wins over the default. The ' +
         'plan lists every value the file gave under Defaults from <file>, the ' +
         'names of vault secrets not shown. The settings file and the grid of ' +
-        '-Pick are not yet proven on a live system (docs/NOT-YET-PROVEN.md). ' +
+        '-Pick are not yet proven on a live system (NOT-YET-PROVEN.md). ' +
         'A vault name of the file is read only ' +
         'where a row needs its secret, and one this computer cannot read is ' +
         'asked for on a console instead. A value of the file sets off no ' +

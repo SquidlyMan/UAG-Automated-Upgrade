@@ -251,7 +251,7 @@ function Get-UagAdminIdpMetadataPlan {
     # which has it on. The guard had looked one way only: such an import
     # needs -AllowAdminSamlChange as well, and the run proves the local admin
     # login afterwards. Not yet proven: what the appliance does with
-    # the local admin when an import turns admin SAML off (docs/NOT-YET-PROVEN.md).
+    # the local admin when an import turns admin SAML off (NOT-YET-PROVEN.md).
     $plan = [pscustomobject]@{ Reason = $null; KeepLive = $false; Note = ''; EntityId = $f.EntityId; Off = $false }
     if (-not $f.Enabled) {
         if ($l.Enabled) {
@@ -458,7 +458,7 @@ function Import-UagSystemSsh {
     # carry. GET /v1/config/system, overlay the file's ssh* keys, PUT the
     # whole object back (a partial PUT resets allowedHostHeaderValues, as the
     # Certificate Manager found), GET again and compare the ssh* keys.
-    # The live shape of the PUT answer is not pinned (docs/NOT-YET-PROVEN.md). Returns
+    # The live shape of the PUT answer is not pinned (NOT-YET-PROVEN.md). Returns
     # Applied (key names), Diff (lines), Skipped (reason) and Files.
     param([Parameter(Mandatory)]$Auth, [Parameter(Mandatory)]$FileSettings, [Parameter(Mandatory)][string]$Dir, [Parameter(Mandatory)][string]$Stem)
     $keys = Get-UagSshKeys -Settings $FileSettings
@@ -596,7 +596,7 @@ function Compare-UagImportReadback {
         $diff.Add($l)
     }
     if ($ssh -gt 0) { $notes.Add("$ssh ssh* path(s) of the aggregate read back differently; they are applied and compared through /v1/config/system (the side object)") }
-    if ($sp -gt 0) { $notes.Add("$sp serviceProviderMetadataList path(s) of the aggregate read back differently: the aggregate PUT is not known to store uploaded SP metadata (docs/NOT-YET-PROVEN.md); when the target lacks them, upload the export's SAML-SP-*.xml files in the Admin UI") }
+    if ($sp -gt 0) { $notes.Add("$sp serviceProviderMetadataList path(s) of the aggregate read back differently: the aggregate PUT is not known to store uploaded SP metadata (NOT-YET-PROVEN.md); when the target lacks them, upload the export's SAML-SP-*.xml files in the Admin UI") }
     if ($adds.Count -gt 0) { $notes.Add("$($adds.Count) key(s) the appliance added with their defaults, absent from the file (settings of a newer release; nothing of the file was lost): $(@($adds | ForEach-Object { $_ -replace ': <absent> -> ', ' = ' }) -join '; ')") }
     if ($kept.Count -gt 0) {
         if ($Fresh) { $notes.Add("$($kept.Count) key(s) the new appliance held before the import (defaults of its release, or settings of its INI), absent from the file and kept: $(@($kept | ForEach-Object { $_ -replace ': <absent> -> ', ' = ' }) -join '; ')") }
@@ -1147,7 +1147,7 @@ function Invoke-UagImportMode {
 # 0.11.17 the rule stops there: Omnissa's release notes list UAG-14582 as
 # resolved in 26.09.1, and a lab appliance of 26.09.1 took the original
 # metadata in place; a fresh deployment of 26.09.1 is not yet proven in the
-# lab (docs/NOT-YET-PROVEN.md, 1116-1), so its dry run says so.
+# lab (NOT-YET-PROVEN.md, 1116-1), so its dry run says so.
 # The admin SAML login then fails while the local admin is off: a lockout.
 # Repair-UagIdpMetadata.ps1 (a companion tool) re-wraps such a certificate as CA:FALSE
 # over the SAME public key, signed by a throwaway RSA key which lives in
@@ -1534,7 +1534,7 @@ function Add-UagPreparedIdpRepair {
         try { $look = Repair-UagIdpMetadataFile -Path $sec.FullPath -InspectOnly } catch { return }
         if (-not $look.SigningNeeded) { return }
         $sw = if ($script:UagIdpRepair['Switch']) { ' -RepairIdpMetadata makes no copy for this release.' } else { '' }
-        $Work.Warnings.Add("[$($sec.Section)] metadataXmlFile ($leaf): the signing certificate of the admin IdP '$entity' is marked CA:TRUE, and the OVA is release $relFull, which takes it (UAG-14582, resolved in 26.09.1), so the metadata is deployed as it is.$sw A fresh deployment of 26.09.1 with such metadata is not yet proven in the lab (docs/NOT-YET-PROVEN.md, 1116-1): after the first boot, an admin SAML sign-in is the check, and adminreset --adminSaml on the console of the appliance is the way back.")
+        $Work.Warnings.Add("[$($sec.Section)] metadataXmlFile ($leaf): the signing certificate of the admin IdP '$entity' is marked CA:TRUE, and the OVA is release $relFull, which takes it (UAG-14582, resolved in 26.09.1), so the metadata is deployed as it is.$sw A fresh deployment of 26.09.1 with such metadata is not yet proven in the lab (NOT-YET-PROVEN.md, 1116-1): after the first boot, an admin SAML sign-in is the check, and adminreset --adminSaml on the console of the appliance is the way back.")
         return
     }
     if (-not (Test-UagIdpRepairRelease -Release $relFull)) { return }

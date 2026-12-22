@@ -634,7 +634,7 @@ Describe 'Deploy and Cycle: the plan of an INI turning admin SAML on with CA:TRU
                 $w = @($plan.AllWarnings | Where-Object { $_ -match 'UAG-14582' })
                 $w.Count | Should -Be 1
                 $w[0] | Should -Match 'which takes it \(UAG-14582, resolved in 26\.09\.1\), so the metadata is deployed as it is\.'
-                $w[0] | Should -Match 'not yet proven in the lab \(docs/NOT-YET-PROVEN\.md, 1116-1\)'
+                $w[0] | Should -Match 'not yet proven in the lab \(NOT-YET-PROVEN\.md, 1116-1\)'
                 if ($sw) { $w[0] | Should -Match '-RepairIdpMetadata makes no copy for this release' } else { $w[0] | Should -Not -Match 'makes no copy' }
             }
         }

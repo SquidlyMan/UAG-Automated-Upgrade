@@ -11,7 +11,7 @@
 # Manager's Get-UagAwEdgeService map (v1.06 lines 3269-3274, seen live on
 # 2606 and 2609); VIEW and WEB_REVERSE_PROXY are the 2609 guide's tables
 # (viewEdgeServiceStats, webReverseProxyStats). A node absent from the map is
-# still found when its identifier child names the service (docs/NOT-YET-PROVEN.md).
+# still found when its identifier child names the service (NOT-YET-PROVEN.md).
 $script:UagServiceNodeMap = @{
     VIEW              = @('viewEdgeServiceStats')
     WEB_REVERSE_PROXY = @('webReverseProxyStats', 'webReverseProxyEdgeServiceStats')
@@ -208,7 +208,7 @@ function Get-UagHealthUri {
     # The load balancer's health check: https://<ip0>/favicon.ico (the 2609
     # guide: no other URL may be used), or systemSettings.healthCheckUrl when
     # set, as a path on ip0 or as a full URL (the live shape of
-    # the setting is listed in docs/NOT-YET-PROVEN.md).
+    # the setting is listed in NOT-YET-PROVEN.md).
     param([string]$Ip0, [string]$HealthCheckUrl)
     if ([string]::IsNullOrWhiteSpace($Ip0)) { return '' }
     $hostPart = if ($Ip0 -match ':' -and -not $Ip0.StartsWith('[')) { "[$Ip0]" } else { $Ip0 }
@@ -794,7 +794,7 @@ function Find-UagDeployedVm {
     # --overwrite may keep it. (3) One candidate is the VM: How 'new' with a
     # record nameSeen, 'replaced' when its id is one of the replaceable ids
     # of the record (listed before the launch, the VM OVF Tool was told to
-    # replace: whether --overwrite keeps the id is item 117-1 of docs/NOT-YET-PROVEN.md),
+    # replace: whether --overwrite keeps the id is item 117-1 of NOT-YET-PROVEN.md),
     # 'only' without a record. None: Absent. (4) Several: the folder
     # of -Scope breaks the tie when exactly one of them is listed for it
     # (Find-UagVCenterVmInFolder): How 'folder'; else Doubt, and the caller
