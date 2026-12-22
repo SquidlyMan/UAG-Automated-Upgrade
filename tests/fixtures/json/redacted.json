@@ -1,0 +1,8 @@
+{
+  "systemSettings": { "uagName": "UAG1", "warnMessages": {} },
+  "generalSettings": { "ip0": "192.0.2.10", "ip1": "198.51.100.10" },
+  "edgeServiceSettingsList": { "edgeServiceSettingsList": [ { "identifier": "TUNNEL_GATEWAY", "apiServerPassword": "[REDACTED]" } ] },
+  "adminSAMLSettings": { "enable": false },
+  "authMethodSettingsList": { "authMethodSettingsList": [] },
+  "hasErrorHappened": false
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<accessPointStatusAndStats>
+  <date>2026-11-01T02:00:00Z</date>
+  <uagVersion>26.09.0</uagVersion>
+  <uptimeInMins>4</uptimeInMins>
+  <viewEdgeServiceStats>
+    <identifier>VIEW</identifier>
+    <edgeServiceStatus><reachability>Reachable</reachability><status>RUNNING</status></edgeServiceStatus>
+  </viewEdgeServiceStats>
+  <webReverseProxyStats>
+    <identifier>WEB_REVERSE_PROXY</identifier>
+    <instanceId>intranet</instanceId>
+    <edgeServiceStatus><reachability>Reachable</reachability><status>RUNNING</status></edgeServiceStatus>
+  </webReverseProxyStats>
+  <tunnelGatewayEdgeServiceStats>
+    <identifier>TUNNEL_GATEWAY</identifier>
+    <edgeServiceStatus><reachability>Reachable</reachability><status>RUNNING</status></edgeServiceStatus>
+  </tunnelGatewayEdgeServiceStats>
+  <segEdgeServiceStats>
+    <identifier>SEG</identifier>
+    <edgeServiceStatus><reachability>Reachable</reachability><status>RUNNING</status></edgeServiceStatus>
+  </segEdgeServiceStats>
+</accessPointStatusAndStats>

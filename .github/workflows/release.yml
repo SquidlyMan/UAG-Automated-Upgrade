@@ -1,0 +1,185 @@
+# Release of UAG-Automated-Deploy: the tag, the package zip and the GitHub
+# release, made once CI has passed on main.
+#
+# Every commit reaching main is a release commit named "UAG-Automated-Deploy <version>".
+# When the ci workflow ends with success for a push to main, this workflow:
+#   1. checks the commit is still the tip of main, its subject names the
+#      version of the script, the ci checks of the commit passed (the three
+#      systems and the network probe pass), and no tag v<version> names
+#      another commit (else it stops with a notice and changes nothing);
+#   2. checks every line of SHA256SUMS.txt and .github/SHA256SUMS-source.txt
+#      against the checkout, and the files of a download against the first;
+#   3. builds the package zip with tools/New-UagPackage.ps1;
+#   4. creates the annotated tag v<version> on the commit and pushes it;
+#   5. publishes the GitHub release with the zip and its .sha256, the notes
+#      taken from the CHANGELOG.md entry of the version;
+#   6. deletes each claude/release-* branch whose content is on main.
+# A run for a version already tagged on the same commit publishes only what
+# is missing, so a failed run can be run again (Actions, release, Run
+# workflow, on main). Nothing here contacts a UAG, a UEM tenant, an identity
+# provider, vCenter or OVF Tool.
+name: release
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One release at a time. The skipped run after the ci of a fork waits in a group of
+# its own, so it never takes the place of a release waiting here.
+concurrency:
+  group: release-${{ github.event.workflow_run.head_repository.full_name || github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # Only a successful ci run of a push to main of this repository, or a run
+    # started by hand on main: never the ci run of a pull request or a fork.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      checks: read
+    env:
+      SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.SHA }}
+          fetch-depth: 0
+
+      - name: Decide
+        id: decide
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --quiet --tags origin '+refs/heads/main:refs/remotes/origin/main'
+          stop() { echo "::notice::$1"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; }
+
+          tip=$(git rev-parse origin/main)
+          [ "$tip" = "$SHA" ] || stop "$SHA is no longer the tip of main ($tip); nothing is released."
+
+          # shellcheck disable=SC2016 # the dollar sign is literal: the line reads $script:Version
+          version=$(grep -m1 -E '^\$script:Version' UAG-Automated-Deploy.ps1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)
+          [ -n "$version" ] || { echo "::error::the version line of UAG-Automated-Deploy.ps1 was not found"; exit 1; }
+          subject=$(git log -1 --format=%s "$SHA")
+          [ "$subject" = "UAG-Automated-Deploy $version" ] ||
+            stop "the subject of $SHA ('$subject') is no release commit of $version; nothing is released."
+
+          counts=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" \
+            --jq '[.check_runs[] | select(.name | startswith("checks ("))] | "\(length) \([.[] | select(.conclusion == "success")] | length)"')
+          read -r total passed <<< "$counts"
+          # Four: the three systems and the network probe pass of ci.yml.
+          if [ "$total" -lt 4 ] || [ "$passed" -ne "$total" ]; then
+            echo "::error::ci of $SHA: $passed of $total check(s) passed; a release needs the three systems and the network probe green"; exit 1
+          fi
+
+          tag="v$version"
+          make_tag=true
+          if git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
+            at=$(git rev-parse "$tag^{commit}")
+            [ "$at" = "$SHA" ] || stop "$tag exists on $at, not on $SHA; nothing is released."
+            make_tag=false
+          fi
+          make_release=true
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then make_release=false; fi
+          if [ "$make_tag" = false ] && [ "$make_release" = false ]; then stop "$tag and its release exist; nothing is released."; fi
+
+          {
+            echo "go=true"
+            echo "version=$version"
+            echo "tag=$tag"
+            echo "make_tag=$make_tag"
+            echo "make_release=$make_release"
+          } >> "$GITHUB_OUTPUT"
+          echo "Release $tag of $SHA (tag: $make_tag, release: $make_release)."
+
+      - name: The tree matches its hashes, and a download holds the package alone
+        if: steps.decide.outputs.go == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet --strict SHA256SUMS.txt .github/SHA256SUMS-source.txt
+          # git archive reads .gitattributes as "Download ZIP" does.
+          diff <(git archive HEAD | tar -t | grep -v '/$' | LC_ALL=C sort) \
+               <({ cut -c67- SHA256SUMS.txt; echo SHA256SUMS.txt; } | LC_ALL=C sort)
+
+      - name: Build the package zip
+        if: steps.decide.outputs.go == 'true' && steps.decide.outputs.make_release == 'true'
+        shell: pwsh
+        run: pwsh -NoProfile -File tools/New-UagPackage.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'release') -Zip
+
+      - name: Release notes from CHANGELOG.md
+        if: steps.decide.outputs.go == 'true' && steps.decide.outputs.make_release == 'true'
+        shell: bash
+        env:
+          VERSION: ${{ steps.decide.outputs.version }}
+        run: |
+          set -euo pipefail
+          notes="$RUNNER_TEMP/notes.md"
+          {
+            echo "UAG-Automated-Deploy $VERSION, an unsupported community tool (see README.md and LICENSE)."
+            echo
+            echo "**Download:** \`UAG-Automated-Deploy-$VERSION.zip\` is the package: the script and its full documentation. Check it against \`UAG-Automated-Deploy-$VERSION.zip.sha256\` before unzipping, then follow \`GETTING-STARTED.md\` inside it (section 1.1 is the short path of a first run)."
+            echo
+            echo "## What changed"
+            awk -v h="## UAG-Automated-Deploy.ps1 $VERSION " 'index($0, h) == 1 { f = 1; next } /^## / { if (f) exit } f' CHANGELOG.md
+          } > "$notes"
+          if [ "$(wc -l < "$notes")" -lt 8 ]; then echo "::error::CHANGELOG.md has no entry for $VERSION"; exit 1; fi
+
+      - name: Tag
+        if: steps.decide.outputs.go == 'true' && steps.decide.outputs.make_tag == 'true'
+        shell: bash
+        env:
+          TAG: ${{ steps.decide.outputs.tag }}
+          VERSION: ${{ steps.decide.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "$TAG" -m "UAG-Automated-Deploy $VERSION" "$SHA"
+          git push origin "refs/tags/$TAG"
+
+      - name: Publish the release
+        if: steps.decide.outputs.go == 'true' && steps.decide.outputs.make_release == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.decide.outputs.tag }}
+          VERSION: ${{ steps.decide.outputs.version }}
+        run: |
+          set -euo pipefail
+          zip="$RUNNER_TEMP/release/UAG-Automated-Deploy-$VERSION.zip"
+          (cd "$RUNNER_TEMP/release" && sha256sum --check --strict "UAG-Automated-Deploy-$VERSION.zip.sha256")
+          gh release create "$TAG" "$zip" "$zip.sha256" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "UAG-Automated-Deploy $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --latest
+
+      - name: Delete the merged release branches
+        if: steps.decide.outputs.go == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --quiet --prune origin '+refs/heads/claude/release-*:refs/remotes/origin/claude/release-*' || true
+          trees=$(git log --format=%T origin/main)
+          for ref in $(git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/claude/release-*'); do
+            branch=${ref#origin/}
+            if grep -qx "$(git rev-parse "$ref^{tree}")" <<< "$trees"; then
+              git push --quiet origin --delete "$branch" && echo "deleted $branch (its content is on main)"
+            else
+              echo "kept $branch (its content is not on main)"
+            fi
+          done

@@ -1,0 +1,5 @@
+Fqdn,Name,Environment,Port,IniFile,Enabled
+uag1.example.test,UAG1,Prod,9443,good-twonic.ini,Y
+uag2.example.test,UAG2,Prod,9443,good-twonic.ini,Done
+uag3.example.test,UAG3,Prod,9443,good-twonic.ini,
+uag4.example.test,UAG4,Prod,abc,good-twonic.ini,Y

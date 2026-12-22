@@ -1,0 +1,22 @@
+UAG-Automated-Deploy 0.11.22 (2026-12-22)
+The package of the tool: the script, the guide in three forms, the workbook template, README.md,
+SECURITY.md, LICENSE, CHANGELOG.md and docs/. A download of the public repository holds these files
+alone; the source of the script, the tests and the tools are in a clone of it.
+Unsupported community tool under the MIT License; see LICENSE and README.md.
+
+Contents (bytes, path):
+     19542  CHANGELOG.md
+    706699  GETTING-STARTED.md
+    323715  Getting-Started.docx
+   3407474  Getting-Started.pdf
+      1614  LICENSE
+     20133  README.md
+     41222  SECURITY.md
+   2285615  UAG-Automated-Deploy.ps1
+     12687  docs/NOT-YET-PROVEN.md
+       421  uags-template.csv
+      9262  uags-template.xlsx
+
+Verify with SHA256SUMS.txt: Get-FileHash -Algorithm SHA256 on each path. A git clone which
+converts line endings (core.autocrlf on Windows) changes the hash of every text file; compare a
+download (the ZIP of the repository or the zip of a release) instead.

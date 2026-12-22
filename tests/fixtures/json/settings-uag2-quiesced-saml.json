@@ -1,0 +1,9 @@
+{
+  "systemSettings": { "uagName": "UAG2", "quiesceMode": true, "ceipEnabled": true, "warnMessages": {} },
+  "generalSettings": { "deploymentOption": "onenic", "ip0": "192.0.2.20" },
+  "edgeServiceSettingsList": { "edgeServiceSettingsList": [] },
+  "adminSAMLSettings": { "enable": true, "entityId": "https://idp.example.test" },
+  "authMethodSettingsList": { "authMethodSettingsList": [] },
+  "kerberosKeyTabSettingsList": { "kerberosKeyTabSettings": [ { "principalName": "HTTP/uag2.example.test@EXAMPLE.TEST", "keyTab": "*****" } ] },
+  "hasErrorHappened": false
+}

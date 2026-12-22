@@ -1,0 +1,183 @@
+{
+  "generalSettings": {
+    "deploymentOption": "twonic",
+    "ip0": "192.0.2.30",
+    "netmask0": "255.255.255.0",
+    "ip1": "198.51.100.30",
+    "netmask1": "255.255.255.0",
+    "defaultGateway": "192.0.2.1",
+    "dns": "198.51.100.2",
+    "ipMode0": "IPv4",
+    "ipMode1": "IPv4",
+    "forcedRestart": false,
+    "hostClockSyncSupported": true,
+    "ipModeforNIC2": "IPv4"
+  },
+  "systemSettings": {
+    "uagName": "UAG3",
+    "locale": "en_US",
+    "quiesceMode": false,
+    "ceipEnabled": false,
+    "fipsEnabled": false,
+    "sshEnabled": true,
+    "sshKeyAccessEnabled": true,
+    "sshPasswordAccessEnabled": false,
+    "sshPort": 22,
+    "sshPublicKeys": [
+      {
+        "name": "ops",
+        "data": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC0test0000000000000000000000000000000000000000000000 ops@example.test"
+      }
+    ],
+    "healthCheckUrl": "/favicon.ico",
+    "allowedHostHeaderValues": [
+      "uag3-adm.example.test",
+      "uag3.example.test"
+    ],
+    "adminPasswordExpirationDays": 90,
+    "cookiesToBeCached": "none",
+    "snmpSettings": {
+      "snmpEnabled": true,
+      "version": "V3",
+      "usmUser": "uagsnmp",
+      "securityLevel": "AUTH_PRIV"
+    },
+    "adminPasswordPolicySettings": {
+      "passwordPolicyMinLen": 8,
+      "passwordPolicyUnlockTime": 5,
+      "passwordPolicyFailedLockout": 3,
+      "passwordPolicyMinClass": 1,
+      "passwordPolicyDifok": 4
+    },
+    "passwordPolicySettings": {
+      "passwordPolicyMinLen": 6,
+      "passwordPolicyMinClass": 1
+    },
+    "warnMessages": {}
+  },
+  "edgeServiceSettingsList": {
+    "edgeServiceSettingsList": [
+      {
+        "identifier": "VIEW",
+        "enabled": true,
+        "proxyDestinationUrl": "https://cs.example.test",
+        "proxyDestinationUrlThumbprints": "",
+        "blastEnabled": true,
+        "pcoipEnabled": false,
+        "tunnelEnabled": true,
+        "blastExternalUrl": "https://uag3.example.test:8443",
+        "tunnelExternalUrl": "https://uag3.example.test:443",
+        "landingPagePath": "/portal/#/launchitems",
+        "proxyBlastPemCert": "-----BEGIN CERTIFICATE-----\nMIIDVDCCAjygAwIBAgIUPg/6Wt0l21iuBJqFojy2337XOkYwDQYJKoZIhvcNAQEL\nBQAwLTEZMBcGA1UEAwwQVUFHIFRlc3QgUm9vdCBDQTEQMA4GA1UECgwHRXhhbXBs\nZTAeFw0yNjExMDEwNjE4NDFaFw0zNjEwMjkwNjE4NDFaMC4xGjAYBgNVBAMMEXVh\nZzEuZXhhbXBsZS50ZXN0MRAwDgYDVQQKDAdFeGFtcGxlMIIBIjANBgkqhkiG9w0B\nAQEFAAOCAQ8AMIIBCgKCAQEA2Awk8+8/NCDyca2HBQMn6IhhxBYUFJ2hEj2gXpN5\nmAtfrvzTOqg9IiAGQm7In3uut11lbhZ3C75i5ZwaT92lEkmZ/b+aKaGBh/Q5DElz\nsVJ1RS3Um4Jl0ugQstHya1OaqaHuSNPHKXYdV2HJoltS+RKCAV79QXtVVx44JbuY\nQCdGsROsokaSDGLA+G6hJpMcw8Wf+t0i7zXMmYVQQBruRqs6NQoDPPtzPdvZN/ty\njx1miCOBnhnKLOX5gPKXsHj+YZH6ROU6SNY5IBlfAXDiyJcz7iJMxzMBqIB/kdNq\nd6qpnWiOmnY9w/i1k71Sw86mIFR7YMTu9uwdYC66v7LJXwIDAQABo2swaTAJBgNV\nHRMEAjAAMBwGA1UdEQQVMBOCEXVhZzEuZXhhbXBsZS50ZXN0MB0GA1UdDgQWBBQB\n/KV7NB2ybtDc22jqGW4SricjMDAfBgNVHSMEGDAWgBQ1X29wyK6sFRGztQtQqrKJ\naYHUkzANBgkqhkiG9w0BAQsFAAOCAQEAdcpaIW7ieVlVMYTolotILuxzL4XVQoQi\nXpJbIOiD9a/4FjFZAVqWRbZnNQKpI+UJjfY+7xLSY3nyLr4NXGShPtCh92MQ5lSS\nyLktj78GiqetRQLiPcgntE/2DyjB+VEGF4MUcGiIqUIgeNLoayr1a05/CsYIWDs8\nBOr/Iey5iMFnf2gXpEFavjHItZTvwDlrqn4U2d1SPBhwAWzub2mTu78MKhHfMGHE\nfDV7am6R40XS9ly0qAXyI+2fLI4on5isW6IEH9w+pyyOIlfgvHNrYqctDxfIsO/3\nY9vWAJyMf3pkAndk63coFvaKMy91FlqD2XTBwM5pMvWEEF5PM1dPOQ==\n-----END CERTIFICATE-----\n",
+        "proxyBlastSHA256Thumbprint": "ab:cd:ef:01:23:45:67:89:ab:cd:ef:01:23:45:67:89:ab:cd:ef:01:23:45:67:89:ab:cd:ef:01:23:45:67:89",
+        "securityHeaders": {
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Content-Type-Options": "nosniff",
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains"
+        },
+        "hostEntries": [
+          "192.0.2.50 cs.example.test"
+        ],
+        "trustedCertificates": [
+          {
+            "name": "corp-root",
+            "data": "-----BEGIN CERTIFICATE-----\nMIIDOzCCAiOgAwIBAgIUGRJpFd/xgJg4PZWnSQOGYAZxIOEwDQYJKoZIhvcNAQEL\nBQAwLTEZMBcGA1UEAwwQVUFHIFRlc3QgUm9vdCBDQTEQMA4GA1UECgwHRXhhbXBs\nZTAeFw0yNjExMDEwNjE4NDBaFw0zNjEwMjkwNjE4NDBaMC0xGTAXBgNVBAMMEFVB\nRyBUZXN0IFJvb3QgQ0ExEDAOBgNVBAoMB0V4YW1wbGUwggEiMA0GCSqGSIb3DQEB\nAQUAA4IBDwAwggEKAoIBAQCnVsxEFumiE/W2du5uMloCPE5ezxcXU1DXL0IhRlwH\nnLuXCDLOCZ0Dh/5Gfhy6wp5MoxfWqpUfoOncHzj4181yL5lHf0xt87ps8RYvmfxF\n7VPUaODl52s7TYMxn5dTsc9vNLqy5wsJ8nGBGFbLjcdb7s4MMopJciSRCJKfHKxd\nAKSUXAzMeuWUyQORugvQp2gfMOeZRIm3po1l9UkzrkAS6sZVcpN55sGVkeb+pfh6\niNtE8kcPrCwo15svEJ9ooNOStj7TFntumifm6O0J8/4iz5+zgBy1AMZO4STH3Xza\nvP6roSRYj+v9DXnXoUo8fLxYBWmzEuAZET6qydvxTleRAgMBAAGjUzBRMB0GA1Ud\nDgQWBBQ1X29wyK6sFRGztQtQqrKJaYHUkzAfBgNVHSMEGDAWgBQ1X29wyK6sFRGz\ntQtQqrKJaYHUkzAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQBb\n6DHhV7ZWsEAL8wvClzTCRNULHogBg1vpL2CJPaLYswiEHXfdUrqCfMvKRgYw+k+m\nRblVFSaQNIPKHY4ElrdPmqtxI+pMyNj55t4SMlqotQJ1nyfkP5PVQzpWbB/gqGfw\nZVGh6Bs9DwIfjZa2LEZTrBWGqFdw0AgAtaYMANbLcmDDukYVQO6CdOS0iCXajWGq\nwaG+pYGfK27xgzRgOSclYBegygTKW70ru2AIOg4zXnk53bGG6cAqbjDcyi6MCZY1\ncRvnVjmD0FpfIW0xI5uSAB3z5vhh85cpAl+ej2hlEDvz35/hF+fPrwtm95MWM6ee\nAKimtvDQ6TmdVpKAa6/S\n-----END CERTIFICATE-----\n"
+          }
+        ],
+        "disableHtmlAccess": false
+      },
+      {
+        "identifier": "WEB_REVERSE_PROXY",
+        "instanceId": "intranet",
+        "enabled": true,
+        "proxyDestinationUrl": "https://intranet.example.test",
+        "proxyPattern": "(/|/intranet(.*))",
+        "unSecurePattern": "",
+        "trustedCertificates": []
+      },
+      {
+        "identifier": "TUNNEL_GATEWAY",
+        "enabled": true,
+        "apiServerUrl": "https://uem.example.test",
+        "apiServerUsername": "uagsvc",
+        "apiServerPassword": "*****",
+        "tunnelConfigurationId": "tunnel-cfg-1",
+        "disableAutoConfigUpdate": false,
+        "trustedCertificates": []
+      },
+      {
+        "identifier": "SEG",
+        "enabled": true,
+        "apiServerUrl": "https://uem.example.test",
+        "apiServerUsername": "uagsvc",
+        "apiServerPassword": "*****",
+        "memConfigurationId": "mem-1",
+        "pfxCertsThumbprint": "AA:BB:CC:DD:EE:FF:00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD",
+        "pfxCertAlias": "seg"
+      }
+    ]
+  },
+  "idPExternalMetadataSettingsList": {
+    "idPExternalMetadataSettingsList": [
+      {
+        "entityID": "https://idp.example.test/SAAS/API/1.0/GET/metadata/idp.xml",
+        "metadata": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48bWQ6RW50aXR5RGVzY3JpcHRvciB4bWxuczptZD0idXJuOm9hc2lzOm5hbWVzOnRjOlNBTUw6Mi4wOm1ldGFkYXRhIiB4bWxuczpkcz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC8wOS94bWxkc2lnIyIgZW50aXR5SUQ9Imh0dHBzOi8vaWRwLmV4YW1wbGUudGVzdC9TQUFTL0FQSS8xLjAvR0VUL21ldGFkYXRhL2lkcC54bWwiPjxtZDpJRFBTU09EZXNjcmlwdG9yIHByb3RvY29sU3VwcG9ydEVudW1lcmF0aW9uPSJ1cm46b2FzaXM6bmFtZXM6dGM6U0FNTDoyLjA6cHJvdG9jb2wiPjxtZDpLZXlEZXNjcmlwdG9yIHVzZT0ic2lnbmluZyI+PGRzOktleUluZm8+PGRzOlg1MDlEYXRhPjxkczpYNTA5Q2VydGlmaWNhdGU+TUlJRE96Q0NBaU9nQXdJQkFnSVVVcmJUQkRXTGFKWTJDOHdNdjBBeUtLMDJMZXN3RFFZSktvWklodmNOQVFFTEJRQXdMVEVaTUJjR0ExVUVBd3dRYVdSd0xtVjRZVzF3YkdVdWRHVnpkREVRTUE0R0ExVUVDZ3dIUlhoaGJYQnNaVEFlRncweU5qRXhNREV3TmpFNE5ERmFGdzB6TmpFd01qa3dOakU0TkRGYU1DMHhHVEFYQmdOVkJBTU1FR2xrY0M1bGVHRnRjR3hsTG5SbGMzUXhFREFPQmdOVkJBb01CMFY0WVcxd2JHVXdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCRHdBd2dnRUtBb0lCQVFDcnBJOVJ2ZE1kQ2ZNWVBFakY0d2VRa3R1elMxN2ZURXY1TGc4dHQrV1FOdXUxOVNkZElQYVE4Tk5QclM3SnVtalRwaTZVU0JFOW9ick5ORDFIam1VM3JXeWw3T3JWaEJ2aHVIaytYWThXMmpZYUM3a3JBWkJ0c3VGL3FnbVBTMVZCNXhVUXU0Nk82OFdpSkRIcURnbGdvY2h6Tldrc1haYzRIbEM3TVdVZ2xoWTZ0ellvYW1TbnllcVVYT1ROcmQ3VW9KdFRDUlJEampxTExla2JUOUpIUDlOOWYxRTYxZzhEdFhKQ1F3ck95WFNYbG9aR0RjT2Y4RUxHbU5tTWJoVCtuakFXaEM2VEcrU09KZDVoY1RLWDkzUlZxT09JSFM1UDhXRjVzTDJjUWRuek90WVYzOS9ZK2E2RmNnaWNURmtXc2lYeHUvM0d1VjVoRXc0bU81RFJBZ01CQUFHalV6QlJNQjBHQTFVZERnUVdCQlJlTjgvd1BSQkFUelBQdUFMZi9PQnN0N3M2ampBZkJnTlZIU01FR0RBV2dCUmVOOC93UFJCQVR6UFB1QUxmL09Cc3Q3czZqakFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUFiZkk3c3FGekZHb00vOFpVZzhBcXkwbllGbzMxZFpHdlpEV09taTN4QzlsVEJkS2xRVjk0bzNVUTUya1BwK0ovTmc1ZmlDUm5LQkU2OGpzQ1Vwd3MvZUU2UTRUWTR1blVYam1mdmlReHJZWW5XTUs2c3lpclZCYlJYRGlRVTB1aGJ4NmNzM2NsV21lRThteVY0QTQ3MCtFcWpXaDRNU256WWRrbkc0ZEsvZE1jSnAxUjRUQnV5cnltVnBGK0xzSEhGMkIzZVNYY3hGOGpmdjdLTVpKUGIrdmkvNE5xSzRmMDRjc1pLcU9hZUpiYjUwa0NsYlRmZmc0d1M5anBZQXlScGFEQUtrd2tEOTd3aS9iQkhDRG0yOFJSZ0M4WEQvZVBreUpGSjVsQzAzSTV4TkpJdnowcWNiR3hIME9NL05vTHF3d2ltYzRWZE45eVJUdlFVR2tWVjwvZHM6WDUwOUNlcnRpZmljYXRlPjwvZHM6WDUwOURhdGE+PC9kczpLZXlJbmZvPjwvbWQ6S2V5RGVzY3JpcHRvcj48bWQ6U2luZ2xlU2lnbk9uU2VydmljZSBCaW5kaW5nPSJ1cm46b2FzaXM6bmFtZXM6dGM6U0FNTDoyLjA6YmluZGluZ3M6SFRUUC1QT1NUIiBMb2NhdGlvbj0iaHR0cHM6Ly9pZHAuZXhhbXBsZS50ZXN0L1NBQVMvYXV0aC9mZWRlcmF0aW9uL3NzbyIvPjwvbWQ6SURQU1NPRGVzY3JpcHRvcj48L21kOkVudGl0eURlc2NyaXB0b3I+",
+        "allowUnencrypted": true,
+        "forceAuthN": false,
+        "supportedBindings": [
+          "HTTP-POST"
+        ]
+      }
+    ]
+  },
+  "serviceProviderMetadataList": {
+    "items": []
+  },
+  "adminSAMLSettings": {
+    "enable": false,
+    "entityId": "",
+    "signAuthNRequestWithAdminCert": false
+  },
+  "kerberosRealmSettingsList": {
+    "kerberosRealmSettingsList": [
+      {
+        "name": "EXAMPLE.TEST",
+        "kdcHostNameList": [
+          "kdc1.example.test",
+          "kdc2.example.test"
+        ],
+        "kdcTimeout": 3
+      }
+    ]
+  },
+  "packageUpdatesSettings": {
+    "packageUpdatesScheme": "OFF",
+    "trustedCertificates": []
+  },
+  "syslogSettings": {
+    "syslogClientCertPem": "",
+    "syslogSystemMessagesEnabled": false,
+    "syslogServerSettings": [
+      {
+        "syslogSettingName": "main",
+        "syslogUrl": "syslog://log.example.test:514",
+        "syslogFormat": "TEXT",
+        "syslogType": "UDP",
+        "syslogServerCACertPem": ""
+      }
+    ]
+  },
+  "authMethodSettingsList": {
+    "authMethodSettingsList": []
+  },
+  "ocspSigningCertList": {
+    "ocspSigningCerts": []
+  },
+  "jwtSettingsList": {
+    "jwtSettingsList": []
+  },
+  "outboundProxySettingsList": {
+    "outboundProxySettingsList": []
+  },
+  "hasErrorHappened": false
+}
