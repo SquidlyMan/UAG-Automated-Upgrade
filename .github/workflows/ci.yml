@@ -1,0 +1,169 @@
+# CI of UAG-Automated-Deploy: offline checks on Linux, Windows and macOS.
+#
+# Nothing here contacts a UAG, a UEM tenant, an identity provider, vCenter or
+# OVF Tool. The runners reach the PowerShell Gallery (Pester, PSScriptAnalyzer,
+# ImportExcel) and, on Ubuntu, the apt mirror for Xvfb; nothing else.
+#
+# The actions are named by commit and the modules by version, so a run uses
+# what the run before it used; a newer one is taken on purpose, by a change here.
+#
+# Skips to expect in the Pester summary (by design, not failures):
+#   - the tests reading Omnissa's deployment package from
+#     Reference/uagdeploy-2609/ (not part of this repository): the parity
+#     Describe of tests/IniParity.Tests.ps1, two Its of
+#     tests/DeployLint.Tests.ps1, one It of tests/UAD.Placement.Tests.ps1;
+#   - tests/UAD.Fix0104.RealBrowser.Tests.ps1 on Windows and macOS (it runs
+#     on Ubuntu with Chrome, Xvfb, python3 and openssl, against loopback
+#     stand-ins only);
+#   - the Admin UI baseline cases of tests/UAD.Lifted.Tests.ps1 (no
+#     pair is part of this repository);
+#   - the Windows-only and macOS-only tests on the other runners.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      # The suite turns colors off itself; set here too for plain logs.
+      OMNISSA_UI_COLOR: '0'
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: PowerShell version
+        run: |
+          $PSVersionTable | Out-String | Write-Host
+          if ($PSVersionTable.PSVersion -lt [version]'7.3') { throw 'PowerShell 7.3 or later is required' }
+
+      - name: Install modules
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -RequiredVersion 6.3.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
+          Install-Module ImportExcel -RequiredVersion 7.8.10 -Scope CurrentUser -Force
+          Get-Module -ListAvailable Pester, PSScriptAnalyzer, ImportExcel |
+            Select-Object Name, Version | Format-Table | Out-String | Write-Host
+
+      - name: Xvfb for the real-browser test (Ubuntu)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+
+      - name: Parse every script
+        run: |
+          $bad = 0
+          Get-ChildItem -Recurse -File -Include *.ps1, *.psm1, *.psd1 | ForEach-Object {
+            $tokens = $null; $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors)
+            foreach ($e in @($errors)) { $bad++; Write-Host "::error file=$($_.FullName),line=$($e.Extent.StartLineNumber)::$($e.Message)" }
+          }
+          if ($bad) { throw "$bad parse error(s)" }
+
+      - name: Part files and the assembled script agree
+        run: pwsh -NoProfile -File tools/Join-UagParts.ps1 -Check
+
+      - name: Lifted blocks match the companion tools
+        run: pwsh -NoProfile -File tools/Compare-LiftedBlocks.ps1
+
+      - name: Analyzer and voice on the authored code
+        # Runs PSScriptAnalyzer with PSScriptAnalyzerSettings.psd1 on the script
+        # with its lifted region removed, and the voice check.
+        run: pwsh -NoProfile -File tools/Test-AuthoredCode.ps1
+
+      - name: Voice check of the documents
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if grep -rnwiE 't[h]at' --include='*.md' --exclude-dir=.git . ; then
+            echo "::error::the relative pronoun matched by t[h]at appears in a document"; exit 1
+          fi
+
+      - name: Help lines are 78 characters or fewer
+        run: |
+          $long = @(pwsh -NoProfile -File ./UAG-Automated-Deploy.ps1 -Help -NoColor 2>&1 |
+                    ForEach-Object { "$_" } | Where-Object { $_.Length -gt 78 })
+          if ($long.Count) { $long | Write-Host; throw "$($long.Count) help line(s) over 78 characters" }
+
+      - name: Pester (offline suite)
+        run: |
+          $c = New-PesterConfiguration
+          $c.Run.Path = './tests'
+          $c.Run.Exit = $true
+          $c.Output.Verbosity = 'Normal'
+          $c.TestResult.Enabled = $true
+          $c.TestResult.OutputPath = "testResults-${{ matrix.os }}.xml"
+          Invoke-Pester -Configuration $c
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: testResults-*.xml
+          if-no-files-found: ignore
+
+  # The second pass over the suite, on Ubuntu alone, on a runner of its own: it
+  # runs beside the first one, since the suite takes one run at a time per
+  # computer. Its name starts with "checks (", so the release workflow
+  # requires it green like the three systems.
+  network-probe:
+    name: checks (ubuntu-latest, network probe)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      OMNISSA_UI_COLOR: '0'
+      NO_COLOR: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install modules
+        # The same modules as the first pass: a test skips where its module is missing.
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -RequiredVersion 6.3.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
+          Install-Module ImportExcel -RequiredVersion 7.8.10 -Scope CurrentUser -Force
+
+      - name: Pester with the network probe
+        # A second pass with UAG_TEST_NET_PROBE: a call of a test, or of a script
+        # it starts, which would reach a real web cmdlet is written to the file
+        # and fails (tests/Helpers/UagTestSupport.ps1 says what it cannot see).
+        # The Fix0104 files call loopback stand-ins with the real cmdlets on
+        # purpose and are left out.
+        run: |
+          $probe = Join-Path $env:RUNNER_TEMP 'net-probe.txt'
+          Set-Content -LiteralPath $probe -Value '' -NoNewline
+          $env:UAG_TEST_NET_PROBE = $probe
+          $c = New-PesterConfiguration
+          $c.Run.Path = './tests'
+          $c.Run.ExcludePath = @('*UAD.Fix0104.*')
+          $c.Run.Exit = $true
+          $c.Output.Verbosity = 'Minimal'
+          Invoke-Pester -Configuration $c
+          $hits = (Get-Content -LiteralPath $probe -Raw)
+          if ($hits) { Write-Host $hits; throw 'a test reached a real web cmdlet' }

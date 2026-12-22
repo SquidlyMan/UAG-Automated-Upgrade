@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<accessPointStatusAndStats>
+  <date>2026-11-01T01:00:00Z</date>
+  <uagVersion>26.09.0</uagVersion>
+  <uptimeInMins>15</uptimeInMins>
+  <viewEdgeServiceStats>
+    <identifier>VIEW</identifier>
+    <edgeServiceStatus><reachability>Reachable</reachability><status>RUNNING</status></edgeServiceStatus>
+  </viewEdgeServiceStats>
+  <tunnelGatewayEdgeServiceStats>
+    <identifier>TUNNEL_GATEWAY</identifier>
+    <edgeServiceStatus><reachability>Reachable</reachability><status>RUNNING</status></edgeServiceStatus>
+  </tunnelGatewayEdgeServiceStats>
+</accessPointStatusAndStats>

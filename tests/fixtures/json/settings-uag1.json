@@ -1,0 +1,38 @@
+{
+  "systemSettings": {
+    "uagName": "UAG1",
+    "quiesceMode": false,
+    "ceipEnabled": false,
+    "fipsEnabled": false,
+    "sshEnabled": true,
+    "allowedHostHeaderValues": ["uag1.example.test", "uag1-adm.example.test"],
+    "autoAllowedHostHeaderValues": ["192.0.2.10"],
+    "warnMessages": {}
+  },
+  "generalSettings": {
+    "deploymentOption": "twonic",
+    "ip0": "192.0.2.10",
+    "ip1": "198.51.100.10",
+    "netmask0": "255.255.255.0",
+    "netmask1": "255.255.255.0"
+  },
+  "edgeServiceSettingsList": {
+    "edgeServiceSettingsList": [
+      {
+        "identifier": "TUNNEL_GATEWAY",
+        "enabled": true,
+        "apiServerUrl": "https://uem.example.test",
+        "apiServerUsername": "svc-uag",
+        "apiServerPassword": "*****",
+        "proxyDestinationUrl": "https://null",
+        "trustedCertificates": []
+      }
+    ]
+  },
+  "adminSAMLSettings": { "enable": false },
+  "authMethodSettingsList": { "authMethodSettingsList": [] },
+  "serviceProviderMetadataList": { "items": [] },
+  "idPExternalMetadataSettingsList": { "idPExternalMetadataSettingsList": [] },
+  "adminUsersList": { "adminUsersList": [] },
+  "hasErrorHappened": false
+}

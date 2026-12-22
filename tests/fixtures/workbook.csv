@@ -1,0 +1,9 @@
+Fqdn,Name,Environment,Port,IniFile,Enabled
+uag1.example.test,UAG1,Prod,9443,good-twonic.ini,Y
+uag2.example.test,UAG2,Prod,,quoted-values.ini,Yes
+uag3.example.test,UAG3,DR,9443,seg-cg-combined.ini,TRUE
+uag4.example.test,UAG4,DR,9443,bad-booleans.ini,1
+uag5.example.test,UAG5,DR,9443,nic-mismatch.ini,N
+uag6.example.test,UAG6,DR,9443,file-pointers.ini,No
+uag7.example.test,UAG7,Lab,9443,header-forms.ini,false
+uag8.example.test,UAG8,Lab,9443,old-ova.ini,0

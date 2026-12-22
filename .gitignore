@@ -1,0 +1,72 @@
+# macOS and editors
+.DS_Store
+**/.DS_Store
+.vscode/
+.idea/
+*.swp
+# Excel lock files
+~$*
+
+# Package build output (tools/New-UagPackage.ps1)
+dist/
+*.zip
+*.zip.sha256
+
+# Run folders and their records (never commit a run: exports hold whole configurations)
+runs/
+UAG-Automation/
+**/runs/
+results.csv
+results.json
+summary.txt
+console.log
+errors.log
+audit.log
+*.audit.log
+*.error.log
+
+# Launch copies and the stray .cfg files of the deployment package (hold or held secrets)
+*.launch.ini
+*.prepared.ini
+*.cfg
+uag-launchcopy-*/
+log-*.txt
+
+# Key material and credentials: never in this repository
+*.pfx
+*.p12
+*.key
+*.keytab
+*.jks
+*.pem
+!tests/fixtures/**/*.pem
+*.env
+.env*
+credentials*.json
+uad-settings.json
+
+# Browser profiles of the SAML sign-ins
+uag-cdp-*/
+uag-saml-run-*/
+uag-signin.port
+uag-signin.html
+
+# Omnissa's material, downloaded by each contributor and never committed
+Reference/uagdeploy-*/
+*.ova
+*.ovf
+*.vmdk
+
+# Baselines and exports of real appliances
+baseline/
+export/
+*.adminui-export.ini
+
+# Lists each maintainer keeps on the own computer (tools/New-UagPackage.ps1)
+tools/*.local.*
+
+# Agent tooling
+.claude/
+
+# Network probe output of the tests
+probe*.txt

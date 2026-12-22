@@ -1,0 +1,15 @@
+{
+  "name": "radius-auth",
+  "displayName": "RADIUS",
+  "authMethod": "radius-auth",
+  "enabled": true,
+  "hostName": "radius.example.test",
+  "authPort": 1812,
+  "authType": "PAP",
+  "sharedSecret": "*****",
+  "numAttempts": 3,
+  "serverTimeout": 5,
+  "radiusDisplayHint": "Passcode",
+  "nameIdSuffix": "",
+  "enableBasicMSCHAPv2Validation": false
+}

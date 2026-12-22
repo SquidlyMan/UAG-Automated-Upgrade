@@ -1,0 +1,5 @@
+Fqdn,Name,Environment,Port,IniFile,Enabled,AuthMode,IdpGroup,Order,Pair,NewName,VmName,CloneFrom
+uag1-adm.example.com,UAG1,Prod,9443,uag1-2609.ini,Y,JWT,,1,A,UAG1-2609,,
+uag2-adm.example.com,UAG2,Prod,9443,uag2-2609.ini,Y,JWT,,3,B,UAG2-2609,,
+uag3-adm.example.com,UAG3,DR,9443,uag3-2609.ini,Y,SAML,corp-idp,2,A,UAG3-2609,UAG3-2606,
+uag4-adm.example.com,UAG4,DR,9443,uag4-2609.ini,N,SAML,corp-idp,4,B,UAG4-2609,UAG4-2606,

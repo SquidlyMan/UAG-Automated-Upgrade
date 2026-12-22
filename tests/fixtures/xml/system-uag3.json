@@ -1,0 +1,44 @@
+{
+  "uagName": "UAG3",
+  "locale": "en_US",
+  "quiesceMode": false,
+  "ceipEnabled": false,
+  "fipsEnabled": false,
+  "sshEnabled": true,
+  "sshKeyAccessEnabled": true,
+  "sshPasswordAccessEnabled": false,
+  "sshPort": 22,
+  "sshPublicKeys": [
+    {
+      "name": "ops",
+      "data": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC0test0000000000000000000000000000000000000000000000 ops@example.test"
+    }
+  ],
+  "healthCheckUrl": "/favicon.ico",
+  "allowedHostHeaderValues": [
+    "uag3-adm.example.test",
+    "uag3.example.test"
+  ],
+  "adminPasswordExpirationDays": 90,
+  "cookiesToBeCached": "none",
+  "snmpSettings": {
+    "snmpEnabled": true,
+    "version": "V3",
+    "usmUser": "uagsnmp",
+    "securityLevel": "AUTH_PRIV"
+  },
+  "adminPasswordPolicySettings": {
+    "passwordPolicyMinLen": 8,
+    "passwordPolicyUnlockTime": 5,
+    "passwordPolicyFailedLockout": 3,
+    "passwordPolicyMinClass": 1,
+    "passwordPolicyDifok": 4
+  },
+  "passwordPolicySettings": {
+    "passwordPolicyMinLen": 6,
+    "passwordPolicyMinClass": 1
+  },
+  "warnMessages": {},
+  "sshInterface": "eth1",
+  "sshLoginBannerText": "Authorized use only"
+}
