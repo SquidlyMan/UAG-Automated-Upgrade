@@ -6,7 +6,8 @@
 .DESCRIPTION
     The package holds the script, the short README (package/README.md,
     or README.md at the root), the full guide (GETTING-STARTED.md with its
-    Word and PDF forms when tools/New-UagReadmeDocs.py built them), the
+    PDF form when tools/New-UagReadmeDocs.py built it; the Word form stays
+    on the GitHub page), the
     LICENSE, the CHANGELOG and the workbook template (xlsx and csv): what a
     run needs, with the full documentation, and nothing else (0.11.22). It
     leaves out everything else of the repository. -IncludeTests adds the
@@ -23,8 +24,8 @@
     without the file the sweep uses its generic pattern (a home folder of a
     named user) and prints one note. The staging folder is <Destination>/<name>-<version>/;
     an existing one is replaced only when it is a package folder of an
-    earlier build (PACKAGE.txt present) or empty. PACKAGE.txt lists the
-    contents, SHA256SUMS.txt their hashes.
+    earlier build (the script with its SHA256SUMS.txt) or empty.
+    SHA256SUMS.txt lists the contents with their hashes.
 .PARAMETER Destination
     Where the package folder is built. Default: dist/ at the repository root
     (ignored by git).
@@ -83,14 +84,13 @@ $files = [ordered]@{
     'uags-template.xlsx'       = Get-PackageSource 'uags-template.xlsx'
     'uags-template.csv'        = Get-PackageSource 'uags-template.csv'
 }
-# The full guide: the Markdown source, and its Word and PDF forms (tools/New-UagReadmeDocs.py) when built.
+# The full guide: the Markdown source, and its PDF form (tools/New-UagReadmeDocs.py) when built. The
+# Word form is on the GitHub page alone: it holds the same text, and a run needs no third copy.
 $files['GETTING-STARTED.md'] = Get-PackageSource 'GETTING-STARTED.md'
 # The open readings the script and the guide cite by id (0.11.11).
-$files['docs/NOT-YET-PROVEN.md'] = Join-Path $root 'docs' 'NOT-YET-PROVEN.md'
-foreach ($ext in 'docx', 'pdf') {
-    $p = Get-PackageSource "Getting-Started.$ext"
-    if (Test-Path -LiteralPath $p -PathType Leaf) { $files["Getting-Started.$ext"] = $p }
-}
+$files['NOT-YET-PROVEN.md'] = Join-Path $root 'NOT-YET-PROVEN.md'
+$p = Get-PackageSource 'Getting-Started.pdf'
+if (Test-Path -LiteralPath $p -PathType Leaf) { $files['Getting-Started.pdf'] = $p }
 # The offline tests, only when asked for (0.11.22): a run needs none of them, and a customer reads
 # the short folder. They stand in the repository, for a clone.
 # The test files and fixture folders which are not part of a package stand in an optional
@@ -152,7 +152,7 @@ if (-not $SkipChecks) {
     }
     $homeRx = '(?:/Users/|/home/|[A-Za-z]:\\Users\\)(?!(?:admin|a|user|runner|example|me)\b)[A-Za-z][A-Za-z0-9._-]*'
     $textExt = @('.ps1', '.psd1', '.psm1', '.md', '.txt', '.csv', '.json', '.ini', '.xml', '.pem', '.pub')
-    # The Word and PDF forms are built from GETTING-STARTED.md, so the sweep of the Markdown covers their text.
+    # The PDF form is built from GETTING-STARTED.md, so the sweep of the Markdown covers their text.
     foreach ($k in $files.Keys) {
         if ([IO.Path]::GetExtension($k).ToLowerInvariant() -notin $textExt) { continue }
         $t = [IO.File]::ReadAllText($files[$k])
@@ -168,10 +168,11 @@ if (-not $SkipChecks) {
 
 # ---- Stage ----------------------------------------------------------------------
 if (Test-Path -LiteralPath $stage) {
-    $marker = Join-Path $stage 'PACKAGE.txt'
+    # An earlier build holds the script and its list of hashes.
+    $built = @('UAG-Automated-Deploy.ps1', 'SHA256SUMS.txt' | Where-Object { -not (Test-Path -LiteralPath (Join-Path $stage $_) -PathType Leaf) }).Count -eq 0
     $any = Get-ChildItem -LiteralPath $stage -Force | Select-Object -First 1
-    if ((Test-Path -LiteralPath $marker -PathType Leaf) -or $null -eq $any) { Remove-Item -LiteralPath $stage -Recurse -Force }
-    else { throw "refusing to replace $stage`: it is not a package folder of an earlier build (no PACKAGE.txt) and not empty" }
+    if ($built -or $null -eq $any) { Remove-Item -LiteralPath $stage -Recurse -Force }
+    else { throw "refusing to replace $stage`: it is not a package folder of an earlier build (no SHA256SUMS.txt beside the script) and not empty" }
 }
 $null = New-Item -ItemType Directory -Path $stage -Force
 foreach ($k in $files.Keys) {
@@ -180,18 +181,7 @@ foreach ($k in $files.Keys) {
     if (-not (Test-Path -LiteralPath $dir)) { $null = New-Item -ItemType Directory -Path $dir -Force }
     Copy-Item -LiteralPath $files[$k] -Destination $target -Force
 }
-$commit = 'unknown'
-try { $c = (& git -C $root rev-parse --short HEAD 2>$null); if ($LASTEXITCODE -eq 0 -and $c) { $commit = "$c".Trim() } } catch { $commit = 'unknown' }
-$listing = foreach ($k in $files.Keys) { '{0,10}  {1}' -f (Get-Item -LiteralPath $files[$k]).Length, $k }
-$packageTxt = @(
-    "UAG-Automated-Deploy $version",
-    "Built $((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm:ss')) UTC from commit $commit",
-    'Unsupported community tool under the MIT License; see LICENSE and README.md.',
-    '',
-    'Contents (bytes, path):'
-) + @($listing) + @('', 'Verify with SHA256SUMS.txt (GETTING-STARTED.md, section 3.4).')
-[IO.File]::WriteAllText((Join-Path $stage 'PACKAGE.txt'), (($packageTxt -join "`n") + "`n"), [Text.UTF8Encoding]::new($false))
-$sums = foreach ($k in (@($files.Keys) + 'PACKAGE.txt' | Sort-Object)) { '{0}  {1}' -f (Get-FileHash -LiteralPath (Join-Path $stage ($k -replace '/', [IO.Path]::DirectorySeparatorChar)) -Algorithm SHA256).Hash.ToLowerInvariant(), $k }
+$sums = foreach ($k in (@($files.Keys) | Sort-Object)) { '{0}  {1}' -f (Get-FileHash -LiteralPath (Join-Path $stage ($k -replace '/', [IO.Path]::DirectorySeparatorChar)) -Algorithm SHA256).Hash.ToLowerInvariant(), $k }
 [IO.File]::WriteAllText((Join-Path $stage 'SHA256SUMS.txt'), (($sums -join "`n") + "`n"), [Text.UTF8Encoding]::new($false))
 
 $zipPath = ''

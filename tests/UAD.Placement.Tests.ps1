@@ -3,7 +3,7 @@
 # line-level edits of an INI text, the rename through the vSphere Web
 # Services API and the Workspace ONE Intelligence references. Invoke-WebRequest
 # is a stub with a route table; nothing reaches a network. Every 6.x shape and
-# the Web Services sequence are not yet proven (docs/NOT-YET-PROVEN.md); these
+# the Web Services sequence are not yet proven (NOT-YET-PROVEN.md); these
 # tests pin the shapes, not a live vCenter.
 BeforeAll {
     . (Join-Path $PSScriptRoot 'Helpers' 'UagTestSupport.ps1')

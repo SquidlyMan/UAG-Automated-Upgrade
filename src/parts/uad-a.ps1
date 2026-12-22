@@ -380,7 +380,7 @@ function Test-UiInteractive {
     # The -NonInteractive switch is honored for the console host only: an
     # editor's own host (the PowerShell extension of Visual Studio Code starts
     # pwsh with -NonInteractive and answers Read-Host itself) stays a console
-    # a person can answer at. Not proven on such a host: docs/NOT-YET-PROVEN.md.
+    # a person can answer at. Not proven on such a host: NOT-YET-PROVEN.md.
     if ([string]$Host.Name -eq 'ConsoleHost' -and (Test-UiNonInteractiveHost)) { return $false }
     return [Environment]::UserInteractive
 }

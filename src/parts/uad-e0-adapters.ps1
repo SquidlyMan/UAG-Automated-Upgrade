@@ -92,7 +92,7 @@ function Get-CertRaw {
     # GET /v1/config/certs/ssl/<entity> returns the public chain as a bare
     # string (Save-RawChain's note). The Content-Type is not pinned here: a
     # JSON body is parsed (a JSON string literal yields the text), any other
-    # body is returned as text. docs/NOT-YET-PROVEN.md lists the live shape as owed.
+    # body is returned as text. NOT-YET-PROVEN.md lists the live shape as owed.
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', 'Token', Justification = 'signature parity with the Certificate Manager')]
     param([string] $Token, [string] $TargetEntity)
     $r = Invoke-UagLiftedGet -Path "v1/config/certs/ssl/$TargetEntity" -Accept 'application/json, text/plain, */*' -ExpectContentType ''

@@ -4,7 +4,7 @@
 #  rename of the old VM and the Workspace ONE Intelligence references (0.10.0). Function level only:
 #  the plan, the cycle and the dispatch call these. Every vCenter shape here
 #  is taken from UAG-Replace, unless its function says otherwise;
-#  docs/NOT-YET-PROVEN.md names what is not yet proven.
+#  NOT-YET-PROVEN.md names what is not yet proven.
 # =============================================================================
 
 # ---- P.1 The VM detail and the inventory lists ------------------------------
@@ -144,7 +144,7 @@ function Test-UagVmInContainer {
     # 0.11.3: 'folders' asks the same of one VM folder (the VM list takes the
     # filter 'folders' as it takes 'datacenters'; not in UAG-Replace, written
     # from the published list of filters, confirmed on vSphere 8:
-    # docs/NOT-YET-PROVEN.md, 113-3).
+    # NOT-YET-PROVEN.md, 113-3).
     param([string]$VcHost, [int]$Port, [string]$Token, [Parameter(Mandatory)][string]$VmName, [Parameter(Mandatory)][string]$VmId,
           [Parameter(Mandatory)][ValidateSet('datacenters', 'clusters', 'hosts', 'folders')][string]$Filter, [Parameter(Mandatory)][string]$ContainerId)
     $q = [ordered]@{ names = $VmName }
@@ -160,7 +160,7 @@ function Test-UagVmInContainer {
 # VM folder: a new VM so landed in the VM folder of its datacenter, whatever
 # folder the old one sat in. The three calls below are NOT in UAG-Replace.
 # They are written from the published shape of the vSphere Automation API and
-# are confirmed on vSphere 8; what is open stands in docs/NOT-YET-PROVEN.md
+# are confirmed on vSphere 8; what is open stands in NOT-YET-PROVEN.md
 # (113-1, 113-3, 113-6, 113-8). So every caller treats a failure here as 'the
 # folder is not known' and goes on as before 0.11.3:
 #   GET /vcenter/datacenter/{datacenter}            -> vm_folder, the id of
@@ -351,13 +351,13 @@ function Resolve-UagVcVmFolderPath {
     # Whether a VM folder path exists in one datacenter (0.11.6). The path is [General] folder of a
     # deploy INI ('Prod/UAG'), which the stock uagdeploy.ps1 hands OVF Tool
     # as --vmFolder (lines 146 and 440 to 441): a path under the VM folder of
-    # the datacenter the target names (docs/NOT-YET-PROVEN.md, 113-6). No call
+    # the datacenter the target names (NOT-YET-PROVEN.md, 113-6). No call
     # here is new. The datacenter list of 0.10.0 (Get-UagVCenterList -Kind
     # datacenter, GET /vcenter/datacenter with no filter: from UAG-Replace;
-    # confirmed on vSphere 8, docs/NOT-YET-PROVEN.md, 113-1), matched here by
+    # confirmed on vSphere 8, NOT-YET-PROVEN.md, 113-1), matched here by
     # its name, since a name filter on this list has no source on record; then
     # the two folder calls of 0.11.3, confirmed on vSphere 8
-    # (docs/NOT-YET-PROVEN.md, 113-1 and 113-3): the detail of the datacenter
+    # (NOT-YET-PROVEN.md, 113-1 and 113-3): the detail of the datacenter
     # for its vm_folder (Get-UagVcVmRootFolder) and the folders directly
     # inside one folder (Get-UagVcChildFolders, which refuses a list naming
     # the folder asked about), one part of the path at a time, each name
@@ -864,7 +864,7 @@ function Get-UagIniVSphereNeeds {
 # The vSphere Automation API has no rename, so -RenameOld goes through the
 # vSphere Web Services API (SOAP) at https://<vcenter>/sdk, on the managed
 # object id the REST lookup returns (vm-NNN). Shape (UAG-Replace; not yet
-# proven, docs/NOT-YET-PROVEN.md: the rename of the old VM): Content-Type
+# proven, NOT-YET-PROVEN.md: the rename of the old VM): Content-Type
 # 'text/xml; charset=utf-8', the header 'SOAPAction: urn:vim25/6.5' (6.7 in
 # UAG-Replace; 0.10.1 sends the oldest version this script supports), a SOAP
 # 1.1 envelope; RetrieveServiceContent names the session manager, Login
@@ -912,7 +912,7 @@ function Invoke-UagSoapRequest {
     # and may be refused there; 6.5 is the oldest generation this script talks
     # to, and later releases take the older version (vSphere keeps the earlier
     # vim25 versions). Not read from RetrieveServiceContent (its apiVersion)
-    # to keep the sequence UAG-Replace describes. docs/NOT-YET-PROVEN.md: the
+    # to keep the sequence UAG-Replace describes. NOT-YET-PROVEN.md: the
     # rename on vCenter 6.5, 6.7, 7 and 8 with this header.
     $h = @{ SOAPAction = 'urn:vim25/6.5' }
     if ($Cookies.Count -gt 0) { $h['Cookie'] = (@($Cookies.Keys | Sort-Object | ForEach-Object { "$_=$($Cookies[$_])" }) -join '; ') }
@@ -1095,7 +1095,7 @@ $script:UagIntelligenceReferenceKeys = @(
 # When a provider section is left out of the prepared INI, a key still naming
 # its provider would deploy an edge service referring to a provider the
 # appliance does not hold. What the appliance does with such a reference is
-# NOT KNOWN (never tried in the lab, docs/NOT-YET-PROVEN.md), so the preparation
+# NOT KNOWN (never tried in the lab, NOT-YET-PROVEN.md), so the preparation
 # refuses the row (Get-UagPreparedIni).
 $script:UagIntelligenceProviders = @{
     'WorkspaceONEIntelligenceRiskScoreEndpointComplianceCheckSettings' = 'Workspace_ONE_Intelligence_Risk_Score'

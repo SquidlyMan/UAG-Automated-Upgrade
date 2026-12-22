@@ -5,7 +5,7 @@ and not every part of it. This page lists the rest, in three tables: the reading
 deployment package, of OVF Tool and of the vSphere API which are not confirmed, or confirmed in
 part only; the open points without an id; and the features no live run has used yet. Each entry
 says what would prove it. The script, its help and its guide name an item where it matters, by the
-id in the first column (for example `docs/NOT-YET-PROVEN.md, 117-1`). The page holds no host name,
+id in the first column (for example `NOT-YET-PROVEN.md, 117-1`). The page holds no host name,
 address or account of any test system.
 
 Until an item is proven, the script takes the safe side of it (a stricter check, a note, or a

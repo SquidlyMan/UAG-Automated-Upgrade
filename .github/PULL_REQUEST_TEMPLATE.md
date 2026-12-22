@@ -23,4 +23,4 @@
 ## Not proven yet
 
 <!-- What this change assumes about an appliance, vCenter or OVF Tool which no lab run has shown,
-     and the matching line added to docs/NOT-YET-PROVEN.md. "Nothing" is a fine answer. -->
+     and the matching line added to NOT-YET-PROVEN.md. "Nothing" is a fine answer. -->

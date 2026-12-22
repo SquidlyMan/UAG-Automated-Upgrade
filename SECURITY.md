@@ -315,7 +315,7 @@ starts.
   and deleted. The dry run stops on such a VM, unless `-AllowOverwrite` allows it, `-NoVCenterCheck`
   turns the lookup off, or a failed attempt of the cycle being resumed left it. A VM of the name in another
   folder is reported and kept, on one reading of OVF Tool not yet proven on a live system
-  (`docs/NOT-YET-PROVEN.md`, 117-1). Give each new VM a name no other VM in vCenter carries.
+  (`NOT-YET-PROVEN.md`, 117-1). Give each new VM a name no other VM in vCenter carries.
 - **OVF Tool's command line.** Omnissa's `uagdeploy.ps1` hands the root and admin passwords to OVF
   Tool as `--prop:` arguments and the vCenter password inside the `vi://` locator. While OVF Tool runs,
   another account on the same machine may read them from the process list. The script does not change

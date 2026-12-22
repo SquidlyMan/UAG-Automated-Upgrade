@@ -92,8 +92,8 @@ Describe 'tools/New-UagPackage.ps1' -Skip:(-not $script:HasTool) {
         $script:Full = (& $script:Tool -Destination $script:Dest -IncludeTests -SkipChecks -PassThru 6>$null).Folder
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         # What a customer downloads, as the zip of a release or with "Download ZIP".
-        $script:Download = [string[]]@('CHANGELOG.md', 'GETTING-STARTED.md', 'Getting-Started.docx', 'Getting-Started.pdf', 'LICENSE', 'PACKAGE.txt', 'README.md', 'SECURITY.md', 'SHA256SUMS.txt',
-                                       'UAG-Automated-Deploy.ps1', 'docs/NOT-YET-PROVEN.md', 'uags-template.csv', 'uags-template.xlsx')
+        $script:Download = [string[]]@('CHANGELOG.md', 'GETTING-STARTED.md', 'Getting-Started.pdf', 'LICENSE', 'NOT-YET-PROVEN.md', 'README.md', 'SECURITY.md', 'SHA256SUMS.txt',
+                                       'UAG-Automated-Deploy.ps1', 'uags-template.csv', 'uags-template.xlsx')
         function Get-RelativeFile {
             param([Parameter(Mandatory)][string]$Dir)
             [string[]]$rel = @(Get-ChildItem -LiteralPath $Dir -Recurse -File -Force | ForEach-Object { [IO.Path]::GetRelativePath($Dir, $_.FullName) -replace '\\', '/' })
@@ -191,7 +191,7 @@ Describe 'tools/New-UagPackage.ps1' -Skip:(-not $script:HasTool) {
             return $out
         }
     }
-    It 'builds the versioned folder with the thirteen files of a download and nothing else: no test, no source, no tool (0.11.22)' {
+    It 'builds the versioned folder with the eleven files of a download and nothing else: no test, no source, no tool, no Word form of the guide (0.11.22)' {
         $script:Built.Version | Should -Be $script:Version
         (Split-Path -Leaf $script:Folder) | Should -Be "UAG-Automated-Deploy-$($script:Version)"
         @(Get-RelativeFile $script:Folder) | Should -Be $script:Download
@@ -207,14 +207,12 @@ Describe 'tools/New-UagPackage.ps1' -Skip:(-not $script:HasTool) {
         (Get-Content (Join-Path $script:Folder 'README.md') -Raw) | Should -Match '^# UAG Automated Deployment Tool'
         (Get-Content (Join-Path $script:Folder 'GETTING-STARTED.md') -Raw) | Should -Match '^# Getting Started with the UAG Automated Deployment Tool'
         (Get-Content (Join-Path $script:Folder 'GETTING-STARTED.md') -Raw) | Should -Match '(?m)^\| `-Mode <name>` \| Export, Verify' -Because 'the parameter reference comes from -Help'
-        (Get-Content (Join-Path $script:Folder 'PACKAGE.txt') -Raw) | Should -Match "^UAG-Automated-Deploy $([regex]::Escape($script:Version))"
         # 0.11.10: the MIT License in the name of the authors, no other license or holder.
         $lic = Get-Content (Join-Path $script:Folder 'LICENSE') -Raw
         $lic | Should -Match '^MIT License\r?\n'
         $lic | Should -Match ([regex]::Escape('Copyright (c) 2026 Dean Flaming and contributors'))
         $lic | Should -Not -Match 'BSD|2-Clause|Copyright \(c\) 2026 Omnissa'
         $lic | Should -Match 'Unsupported community tool' -Because 'the statement and the trademark line close the file'
-        (Get-Content (Join-Path $script:Folder 'PACKAGE.txt') -Raw) | Should -Match 'MIT License'
     }
     It 'every file the README names in its contents table is in the package, and the check of the guide passes on it' {
         $readme = (Get-Content (Join-Path $script:Folder 'README.md') -Raw) -replace "`r`n", "`n"
@@ -241,9 +239,8 @@ Describe 'tools/New-UagPackage.ps1' -Skip:(-not $script:HasTool) {
         $lines = @(Get-Content -LiteralPath $attr | Where-Object { $_.Trim() -and -not $_.StartsWith('#') })
         $lines[0] | Should -Be '* export-ignore' -Because 'everything stays out until it is let in by name'
         $in = @($lines | Select-Object -Skip 1 | ForEach-Object { $_ | Should -Match '^/\S+ -export-ignore$'; $_ -replace '^/(\S+) -export-ignore$', '$1' })
-        [string[]]$files = @($in | Where-Object { $_ -ne 'docs' }); [Array]::Sort($files, [StringComparer]::Ordinal)
+        [string[]]$files = $in; [Array]::Sort($files, [StringComparer]::Ordinal)
         $files | Should -Be $script:Download
-        $in | Should -Contain 'docs' -Because 'git leaves out a folder whole unless the folder itself is let in'
     }
     It 'git archive of the checkout, made as GitHub makes a download, holds the files of the package' {
         if (-not (Test-Path -LiteralPath (Join-Path $script:RepoRoot '.gitattributes')) -or -not (Test-Path -LiteralPath (Join-Path $script:RepoRoot '.git')) -or -not (Get-Command git -ErrorAction SilentlyContinue)) {

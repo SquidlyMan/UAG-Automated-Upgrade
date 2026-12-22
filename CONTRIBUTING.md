@@ -78,18 +78,19 @@ a `# Source: <file> v<version>, lines a-b` line. It is never edited by hand:
   named in the table of section 1 of the guide, a new workbook column in the guide and on the README
   sheet of `uags-template.xlsx`. `tests/UAD.Docs.Tests.ps1` fails until each is there.
 - **The layout.** The root of the repository is the package a customer unzips (the script, the
-  guide in three forms, the workbook template, `README.md`, `SECURITY.md`, `LICENSE`,
-  `CHANGELOG.md`, `docs/`, `PACKAGE.txt`, `SHA256SUMS.txt`), beside the tests (`tests/`), the source
+  guide as Markdown and PDF, the workbook template, `README.md`, `SECURITY.md`, `LICENSE`,
+  `CHANGELOG.md`, `NOT-YET-PROVEN.md`, `SHA256SUMS.txt`), beside the Word form of the guide
+  (`Getting-Started.docx`, not part of a download), the tests (`tests/`), the source
   of the script (`src/parts/`), the build tools (`tools/`) and the companion tools (`companions/`).
   `.gitattributes` lets the files of the package alone into **Download ZIP** and into the source
   archives of a release; a new file a customer needs is named there and in
-  `tools/New-UagPackage.ps1`. `PACKAGE.txt`, `SHA256SUMS.txt` and `.github/SHA256SUMS-source.txt`
+  `tools/New-UagPackage.ps1`. `SHA256SUMS.txt` and `.github/SHA256SUMS-source.txt`
   are written at each release.
 - **Releases.** The maintainers publish a release as one commit on `main`; once its CI passes on
   the three systems, `.github/workflows/release.yml` tags it, builds the zip and publishes the
-  GitHub release. A pull request never edits these three records by hand.
+  GitHub release. A pull request never edits these two records by hand.
 - **No invented appliance behavior.** Match the REST shapes of the published API and say in the
-  code comment when a shape is not proven, with the matching line in `docs/NOT-YET-PROVEN.md`.
+  code comment when a shape is not proven, with the matching line in `NOT-YET-PROVEN.md`.
 - **Omnissa's package stays Omnissa's.** The script runs the stock `uagdeploy.ps1`; no part of
   Omnissa's package, OVA, documentation or appliance files is copied into this repository.
 - **A changelog line** per user-visible change in `CHANGELOG.md`, and the version variable moved in

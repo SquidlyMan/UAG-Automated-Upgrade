@@ -267,7 +267,7 @@ function Get-UagNameSeenRecord {
 function Get-UagNameRuleClosedReason {
     # 0.11.7: the per-folder rule of a name rests on one
     # reading not verified live (OVF Tool's --overwrite leaves a VM of the
-    # name outside its --vmFolder alone, docs/NOT-YET-PROVEN.md, 117-1), and the
+    # name outside its --vmFolder alone, NOT-YET-PROVEN.md, 117-1), and the
     # stop of the check after a child (Test-UagKeptVms) lives in one process
     # only. So a run folder whose step untouched of any row reads failed (a
     # VM kept outside the folder of a new VM gone, changed or not readable
@@ -1106,7 +1106,7 @@ function Get-UagWhatFailedLines {
         # vCenter (Get-UagNameRuleClosedReason), so the resume never rests on the reading again.
         $byHand = if ($rowsLeft) { 'Removed by hand, or not readable for a while: resume (the command below); the rows not launched go on, and the resume judges every name of this run on the whole vCenter, as through 0.11.6, so a row whose name a VM in another folder holds is refused then until it gets a name no other VM of vCenter carries.' }
                   else { 'Every row of the run is done, so nothing is left to resume.' }
-        & $item 'Next:' "check in vCenter who removed or changed the VM (its tasks and events name it). $byHand Removed or changed by OVF Tool: the reading of --overwrite the folder check rests on does not hold (docs/NOT-YET-PROVEN.md, 117-1); stop, report it, and until it is settled give each new VM a name no other VM of vCenter carries."
+        & $item 'Next:' "check in vCenter who removed or changed the VM (its tasks and events name it). $byHand Removed or changed by OVF Tool: the reading of --overwrite the folder check rests on does not hold (NOT-YET-PROVEN.md, 117-1); stop, report it, and until it is settled give each new VM a name no other VM of vCenter carries."
     }
     if ($never.Count -gt 0) {
         if ($out.Count -gt 0) { & $add 'blank' '' }

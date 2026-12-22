@@ -149,7 +149,7 @@ function Test-UagFolderOwnerOnly {
     # The folders above it are not judged. -OnWindows and -OnMacOS are the
     # handles of the tests. Since 0.11.20 the Windows and the macOS branches
     # run on the runners of the CI; a resume on an administrator's computer
-    # is still to be seen (docs/NOT-YET-PROVEN.md).
+    # is still to be seen (NOT-YET-PROVEN.md).
     param([AllowNull()][AllowEmptyString()][string]$Path, [bool]$OnWindows = [bool]$IsWindows, [bool]$OnMacOS = [bool]$IsMacOS)
     try {
         if ([string]::IsNullOrWhiteSpace($Path) -or -not (Test-Path -LiteralPath $Path -PathType Container)) { return $false }

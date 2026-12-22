@@ -2,19 +2,18 @@
 # package of the tool and nothing else. Everything is left out first, then each file of the package
 # is let back in, so a file added to the repository later stays out of the download until it is
 # named here. A git clone holds the whole repository, whatever this file says.
+# Getting-Started.docx, the Word form of the guide, stays out on purpose: it is on the GitHub page,
+# and the PDF and the Markdown of the download hold the same text.
 # tests/UAD.Package.Tests.ps1 compares this list with the file list of tools/New-UagPackage.ps1.
 * export-ignore
 /UAG-Automated-Deploy.ps1 -export-ignore
 /README.md -export-ignore
 /GETTING-STARTED.md -export-ignore
-/Getting-Started.docx -export-ignore
 /Getting-Started.pdf -export-ignore
 /uags-template.xlsx -export-ignore
 /uags-template.csv -export-ignore
 /SECURITY.md -export-ignore
 /CHANGELOG.md -export-ignore
 /LICENSE -export-ignore
-/PACKAGE.txt -export-ignore
 /SHA256SUMS.txt -export-ignore
-/docs -export-ignore
-/docs/NOT-YET-PROVEN.md -export-ignore
+/NOT-YET-PROVEN.md -export-ignore

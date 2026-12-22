@@ -87,7 +87,7 @@ commands.
 On the machine which runs the script:
 
 - **PowerShell 7.3 or later** (`pwsh`), on Windows, macOS or Linux. The live deployments so far ran
-  from Windows and macOS; from Linux none has yet (`docs/NOT-YET-PROVEN.md`). Windows PowerShell
+  from Windows and macOS; from Linux none has yet (`NOT-YET-PROVEN.md`). Windows PowerShell
   5.1, the one built into Windows, does not run the script. PowerShell 7 comes from
   <https://github.com/PowerShell/PowerShell/releases>; on macOS also from
   `brew install --cask powershell`.
@@ -261,7 +261,7 @@ in service. Step 2 of section 5.
 The safest first deployment is one new appliance which replaces nothing: a row of its own, with a VM
 name nobody uses (`NewName`) and addresses nobody uses. Its INI is made from the export of step 8
 above, as section 4.2 shows, with the addresses of the new appliance. No appliance has started from
-such an INI on a live system yet (`docs/NOT-YET-PROVEN.md`), so nothing may depend on this first
+such an INI on a live system yet (`NOT-YET-PROVEN.md`), so nothing may depend on this first
 one; an INI kept from an earlier deployment is the proven way. Where the INI holds a name of
 the exported appliance, the new one gets its own: `uagName`, and `allowedHostHeaderValues` when it
 lists names (the `Fqdn` of the new row goes there). Section 4.4 lists the keys which usually hold
@@ -498,8 +498,8 @@ A layout which keeps the pieces apart:
 ```text
 ~/UAG-Automation-Tool/
     UAG-Automated-Deploy.ps1   README.md   SECURITY.md   CHANGELOG.md   LICENSE
-    Getting-Started.pdf (and .docx, and GETTING-STARTED.md)   docs/NOT-YET-PROVEN.md
-    PACKAGE.txt   SHA256SUMS.txt   uags-template.xlsx (and .csv)
+    Getting-Started.pdf (and GETTING-STARTED.md)   NOT-YET-PROVEN.md
+    SHA256SUMS.txt   uags-template.xlsx (and .csv)
     uags.xlsx                  (the fleet workbook, from uags-template.xlsx)
     ini/                       (one deployment INI per replacement, with its side files)
 ~/uagdeploy-2609/
@@ -792,7 +792,7 @@ but only from a run folder restricted to the current user: from one on a share, 
 link or open to another account, one note says the recorded file is not read again, and the
 resume reads `uad-settings.json` next to the script when it is there, as a new run does.
 
-The settings file has not been used in a live run yet (`docs/NOT-YET-PROVEN.md`).
+The settings file has not been used in a live run yet (`NOT-YET-PROVEN.md`).
 
 ## 4. The workbook
 
@@ -1061,7 +1061,7 @@ and two columns naming one key.
 what the row deployed. `Export` and `Import` read no INI and say so in one note.
 
 Override columns and one INI for several rows have not been used in a live deployment yet
-(`docs/NOT-YET-PROVEN.md`): the first one is a test appliance, not the fleet.
+(`NOT-YET-PROVEN.md`): the first one is a test appliance, not the fleet.
 
 ### 4.5 Deploying from an export: no INI file at all
 
@@ -1073,7 +1073,7 @@ the key in hand. The export is the key in hand, and the baseline is the drawer w
 copy is kept.
 
 **Not yet proven in the lab:** no appliance has booted from the INI of an export yet
-(`docs/NOT-YET-PROVEN.md`). The first one is a new appliance nobody depends on, every check of its
+(`NOT-YET-PROVEN.md`). The first one is a new appliance nobody depends on, every check of its
 verification read, before a fleet is replaced this way.
 
 **Step 1: save a baseline, once.**
@@ -1219,7 +1219,7 @@ and stops before any work with `-Only`, with `-NoGuide` or under a scheduler. Th
 the guided run takes `pick` to open the same picker; with `-Guide -Pick` the walk asks no rows
 question, since the picker comes after it.
 
-`-Pick` has not been used in a live run yet (`docs/NOT-YET-PROVEN.md`); the plan names the rows it
+`-Pick` has not been used in a live run yet (`NOT-YET-PROVEN.md`); the plan names the rows it
 took, and it is read before `-Apply`.
 
 ## 5. The flow, step by step
@@ -1715,7 +1715,7 @@ The cycle chains the steps for each row: the old appliance at `Fqdn` is replaced
 **What has run and what has not.** The cycle in place (`-InPlace`, at the end of this step) has
 replaced appliances on the authors' test systems, several times. The cycle side by side, the
 default shown first here, is not yet proven in the lab, its cut-over by quiesce included
-(`docs/NOT-YET-PROVEN.md`): its first run belongs on a pair nobody depends on.
+(`NOT-YET-PROVEN.md`): its first run belongs on a pair nobody depends on.
 
 Dry run first:
 
@@ -2265,7 +2265,7 @@ the vCenter lookup to protect the VMs it kept for <rows>) contradicts the run be
 **A run which read its passwords from a vault (since 0.11.6).** The vault names come back with the
 run, and each secret is read where the table above says a password is needed, in place of the
 question. A vault name taken back never makes the resume ask for more. (Reading a real vault is
-not yet proven in the lab: `docs/NOT-YET-PROVEN.md`.) The UAG local admin of
+not yet proven in the lab: `NOT-YET-PROVEN.md`.) The UAG local admin of
 `Export`, `Verify` and `Import` follows the same rule: it is read, or asked for, only while a row
 with `AuthMode` JWT or Basic is still to do, so a resume whose rows are all done reads no secret
 and asks nothing.
@@ -2296,7 +2296,7 @@ do:
 With several names the note names each parameter, `Give -RootSecretName, -AdminSecretName again
 on this resume to read the secrets`. The note never repeats the names the manifest holds. The
 check runs on Windows, macOS and Linux with the offline tests of the project; a live resume from a
-folder on a local disk and from one on a share has not been seen yet (`docs/NOT-YET-PROVEN.md`).
+folder on a local disk and from one on a share has not been seen yet (`NOT-YET-PROVEN.md`).
 Also since 0.11.6, the name of the local admin
 secret (`-SecretName`) is written into the manifest of a new run only once the secret was read, so
 a text the vault could not read as a name never stays in the run folder.
@@ -2855,7 +2855,7 @@ which of these VMs it lists for the folder of the new VM:
 
 **Not yet proven in the lab.** The note rests on one reading of OVF Tool, from Omnissa's
 `uagdeploy.ps1` and the options of OVF Tool: a VM of the name in another folder is left alone. No
-live run has shown it yet (`docs/NOT-YET-PROVEN.md`, 117-1). The
+live run has shown it yet (`NOT-YET-PROVEN.md`, 117-1). The
 administrator can try it on throwaway VMs: a powered-off throwaway VM in one folder, and one `Deploy`
 row under its name into another folder (a column `[General] folder`); the step `untouched` of the
 run and the vSphere Client then show whether the throwaway VM stayed. Until the reading is proven,
@@ -4046,7 +4046,7 @@ they differ in where the replacement lives and in who moves the traffic.
 
 **Not yet proven in the lab.** Every live cycle of the authors so far was in place (option B). This
 option is the default of the command line, not the one tried most: its first run belongs on a pair
-nobody depends on (`docs/NOT-YET-PROVEN.md`).
+nobody depends on (`NOT-YET-PROVEN.md`).
 
 The replacement gets its own VM name and its own addresses; both appliances run during the change.
 After the second verification the script un-quiesces the new appliance and quiesces the old one, and
@@ -4584,7 +4584,7 @@ An organization whose VM names are fixed (monitoring, backup jobs and inventory 
 `UAG3`, not to `UAG3-2609`) wants the new appliance under the old VM name. In place this used to
 mean `-AllowOverwrite`, with which ovftool deletes the old VM and the rollback is gone. `-RenameOld`
 keeps both: the old VM steps aside under another name, and the new VM takes the name. The rename is
-not yet proven in the lab (`docs/NOT-YET-PROVEN.md`): it is tried on one test appliance first.
+not yet proven in the lab (`NOT-YET-PROVEN.md`): it is tried on one test appliance first.
 
 ```powershell
 ./UAG-Automated-Deploy.ps1 -Mode Cycle -Workbook ./uags.xlsx -Only UAG3,UAG4 `
@@ -4711,7 +4711,7 @@ cuts the power of the VM as pulling a plug would. Up to 0.9.0 the script did thi
   prints what the body carries from the source, and the masked secrets read back EMPTY on a rebuilt
   appliance: UEM console passwords, RADIUS shared secrets, PFX passwords and keytabs must be entered
   again. An import into another appliance is not yet proven in the lab
-  (`docs/NOT-YET-PROVEN.md`): it is tried once on a test appliance, with its console at hand, before
+  (`NOT-YET-PROVEN.md`): it is tried once on a test appliance, with its console at hand, before
   a recovery depends on it.
 - Nothing to compare: when neither the file nor the appliance has a value for any of the three, the
   import is refused too (since 0.11.22), since an identity nobody can check is no match.
@@ -4788,7 +4788,7 @@ resolved (UAG-14582), and a test appliance of 26.09.1 took the original metadata
 place. So for an OVA or an appliance of 26.09.1 or later the script re-wraps nothing and refuses
 nothing; `-RepairIdpMetadata` makes no copy for such a release. The dry run of a `Deploy` or a
 `Cycle` gives one warning per row instead: a fresh deployment of 26.09.1 with such metadata is not
-yet proven in the lab (`docs/NOT-YET-PROVEN.md`, 1116-1). After the first boot, an admin SAML
+yet proven in the lab (`NOT-YET-PROVEN.md`, 1116-1). After the first boot, an admin SAML
 sign-in is the check; `adminreset --adminSaml` on the console of the appliance is the way back. The
 release comes from the name of the OVA with its patch number (`26.09.1.0` in the name); a name with
 no release in it counts as one of 26.06 to 26.09.0, as before.
@@ -5229,7 +5229,7 @@ password of each user inside the child unless `uagdeploy.ps1 -newAdminUserPwd` g
 A package whose `uagdeploy.ps1` lacks `-newAdminUserPwd` keeps the earlier way: the child asks,
 and the plan lists one child prompt per user.
 
-No live deployment has used this yet (`docs/NOT-YET-PROVEN.md`): after the first one, a sign-in as
+No live deployment has used this yet (`NOT-YET-PROVEN.md`): after the first one, a sign-in as
 each user is the check.
 
 ## 12. Known behaviors of the appliance and the deployment package
@@ -5733,7 +5733,7 @@ quote each warning by its text.
 | `<fqdn>: no quiesce before the shutdown (quiesceMode could not be read, so the run does not change it)` | With `-DrainSeconds`, the appliance's quiesce state could not be read, so the script sent no quiesce and waits for no 503: a state it did not set is a state it would not take back. The shutdown follows without the drain. |
 | `[FAILED] <vm>: the export of <name> has admin SAML off and the INI of its replacement '<vm>' turns it on` (or `has admin SAML on and the INI ... leaves it off`) `... Refused here, before anything is changed ...` | A cycle with `-ImportAfterDeploy`: the import would turn admin SAML on or off on the replacement, which it refuses without `-AllowAdminSamlChange` (section 10). The row stops before the rename and the shutdown; the old appliance keeps serving. Give `-AllowAdminSamlChange` on a `-Resume` after reading section 10, or make the INI agree with the appliance being replaced and start a new run. |
 | `the old VM '<old>' (<id>) no longer exists (deleted by ovftool --overwrite under the same name)` | The same-name case with `-AllowOverwrite`: the rollback is the export with the previous OVA, or `-Resume` deploys the replacement again. |
-| `the old VM '<old>' (<id>) is no longer in vCenter (nothing of this run deletes a VM there; the tasks and events of vCenter name who removed it)`, or `... sat outside the folder of its replacement under the same name and is no longer in vCenter: OVF Tool may replace a VM of the name outside its --vmFolder after all (docs/NOT-YET-PROVEN.md, 117-1), or it was removed by hand ...` | 0.11.7: the old VM is gone, and the run did not tell OVF Tool to replace it. Check the tasks and events of vCenter. The rollback is the export with the previous OVA, or `-Resume` deploys the replacement again. |
+| `the old VM '<old>' (<id>) is no longer in vCenter (nothing of this run deletes a VM there; the tasks and events of vCenter name who removed it)`, or `... sat outside the folder of its replacement under the same name and is no longer in vCenter: OVF Tool may replace a VM of the name outside its --vmFolder after all (NOT-YET-PROVEN.md, 117-1), or it was removed by hand ...` | 0.11.7: the old VM is gone, and the run did not tell OVF Tool to replace it. Check the tasks and events of vCenter. The rollback is the export with the previous OVA, or `-Resume` deploys the replacement again. |
 | `into service: un-quiesce <new> and require 200 on ... (in place: the old VM '<old>' stays powered off)`, then `[done] <Name>: in service ...` | The in-place finish; the old VM is the rollback until it is deleted by hand. |
 | `[FAILED] <name> at step 'identity'` | The file is another appliance's export. Right for a rollback into the same appliance; for a rebuilt appliance pass `-AllowCrossAppliance` after reading section 10. Since 0.11.22 the row fails here too with `the file cannot be matched to this appliance (nothing to compare: uagName, ip0 and ip1 are blank in the file and on the appliance)`: make sure by hand whose export it is; the same switch lifts it. |
 | `[FAILED] <name> at step 'admin-saml'` | The file would turn admin SAML on or change its IdP. Read section 10; `-AllowAdminSamlChange` accepts it, with the console at hand. |
@@ -6528,13 +6528,13 @@ parameter. An unchanged command line can end differently in these places:
 0.11.7 checks the name of a new VM in the VM folder it goes to, no longer in the whole vCenter
 (section 6, "One rule on names"). It has no new parameter. One reading behind it is not proven in
 the lab yet: OVF Tool is read as replacing a VM of the name in the folder of the new VM only.
-Every line resting on it says `not yet proven in the lab`; `docs/NOT-YET-PROVEN.md`, item 117-1,
+Every line resting on it says `not yet proven in the lab`; `NOT-YET-PROVEN.md`, item 117-1,
 says what would prove it. An unchanged command line can end
 differently in these places:
 
 | What 0.11.7 does | What to do about it |
 |---|---|
-| A VM of the new name in another VM folder no longer stops the dry run. `Name free` reads `yes (N elsewhere)` in green, and one line per row names each such VM, its power state and where it sits (`in another folder of datacenter '<dc>'`, or `in another datacenter`). Such a VM is never replaced, `-AllowOverwrite` or not, and never named on the `REPLACES` line. A VM of the name in the folder the new VM goes to is judged as before. On vCenter 6.5 to 6.7, and whenever the folder cannot be read without a doubt, the whole vCenter decides, as before, and one line says why. | Until the reading is proven on a live system (`docs/NOT-YET-PROVEN.md`, 117-1), give new VMs names no other VM of vCenter carries where a VM must not be lost. |
+| A VM of the new name in another VM folder no longer stops the dry run. `Name free` reads `yes (N elsewhere)` in green, and one line per row names each such VM, its power state and where it sits (`in another folder of datacenter '<dc>'`, or `in another datacenter`). Such a VM is never replaced, `-AllowOverwrite` or not, and never named on the `REPLACES` line. A VM of the name in the folder the new VM goes to is judged as before. On vCenter 6.5 to 6.7, and whenever the folder cannot be read without a doubt, the whole vCenter decides, as before, and one line says why. | Until the reading is proven on a live system (`NOT-YET-PROVEN.md`, 117-1), give new VMs names no other VM of vCenter carries where a VM must not be lost. |
 | In place, a replacement under the name of the VM it replaces needs no switch when the old VM sits in another VM folder than the one the replacement goes to: the old VM is neither renamed nor deleted, and stays powered off as the rollback under its own name (section 6.7). Two VMs carry the name afterwards. | Delete or rename the old VM after the soak period: the next in-place cycle of the row stops at two VMs of one name, and its refusal says where each sits. |
 | Right before each launch of a row let through on the per-folder ground, in every mode, the name is looked up again in its folder, resolved anew. A folder renamed, moved or gone since the dry run stops the launch, or makes the whole vCenter decide. The in-place guard tries three times 5 s apart. A stop writes the step `guard` as failed, and nothing is launched. | Check the folder in vCenter, then `-Resume`. |
 | After each deployment, the VMs of the name kept in other folders are read again by their ids. One gone, changed or unreadable fails the new step `untouched` and stops every later deployment and shutdown of the run; the exit code is 1. A resume of the run then checks every name in the whole vCenter. | Check in vCenter who removed or changed the VM (section 13.6). Removed by hand: `-Resume`, and give a row whose name a VM in another folder holds a name of its own, or start a new run. |
@@ -6570,12 +6570,12 @@ contributors), `-Help` names it on its ABOUT page, and the Word and PDF forms of
 | The ABOUT page of `-Help` names the license and the trademarks, and the disclaimer and the notice of every run name the authors in the plural. | Nothing. A script reading the help follows the new lines. |
 
 0.11.11 changes no run. A known defect of the appliance is named by the id of Omnissa's release
-notes (`UAG-14474`, `UAG-14582`), and `docs/NOT-YET-PROVEN.md` lists each reading not yet proven
+notes (`UAG-14474`, `UAG-14582`), and `NOT-YET-PROVEN.md` lists each reading not yet proven
 on a real system, with what would prove it.
 
 | What 0.11.11 does | What to do about it |
 |---|---|
-| The refusal of a quoted INI value, the warning of a CA:TRUE IdP signing certificate and the help name `UAG-14474` and `UAG-14582`; the warnings on the boolean spellings of `[General]` and on `quiesceMode=true` end without an id; a console line naming a reading not yet proven cites `docs/NOT-YET-PROVEN.md` and the id of the item. | Nothing: every rule is the same. A script reading the console follows the new texts. |
+| The refusal of a quoted INI value, the warning of a CA:TRUE IdP signing certificate and the help name `UAG-14474` and `UAG-14582`; the warnings on the boolean spellings of `[General]` and on `quiesceMode=true` end without an id; a console line naming a reading not yet proven cites `NOT-YET-PROVEN.md` and the id of the item. | Nothing: every rule is the same. A script reading the console follows the new texts. |
 
 0.11.12 changes no run. The ABOUT page of `-Help`, the customer README and this guide credit one
 author and three contributors, each for what each gave
@@ -6592,7 +6592,7 @@ away:
 |---|---|
 | 0.11.14: the dry run of `Deploy` and of a cycle warns when an INI turns admin SAML on and leaves `signAuthNRequestWithAdminCert` missing, empty or neither `true` nor `false`. | Name the value the identity provider expects (section 13.3). |
 | 0.11.15: the dry run warns about a Blast or Tunnel URL of `[Horizon]` with a path or a query after its host and port. The package of 26.09 stops the deployment at such a value and asks for another. | Read section 13.3: the value without its path or query, or a module which takes it. |
-| 0.11.17: the repair of the metadata of the identity provider covers 26.06 to 26.09.0 only. For an OVA or an appliance of 26.09.1 or later a certificate marked CA:TRUE is deployed and imported as it is, where 0.11.16 refused the row or re-wrapped the certificate; the dry run gives one warning per row. | Nothing. A fresh deployment of 26.09.1 with such a certificate is not yet proven in the lab (section 10.1; `docs/NOT-YET-PROVEN.md`, 1116-1). |
+| 0.11.17: the repair of the metadata of the identity provider covers 26.06 to 26.09.0 only. For an OVA or an appliance of 26.09.1 or later a certificate marked CA:TRUE is deployed and imported as it is, where 0.11.16 refused the row or re-wrapped the certificate; the dry run gives one warning per row. | Nothing. A fresh deployment of 26.09.1 with such a certificate is not yet proven in the lab (section 10.1; `NOT-YET-PROVEN.md`, 1116-1). |
 | 0.11.20: on Windows a run folder restricted to the current user reads as restricted. Before, no resume on Windows took the vault names, the settings file or `-ShowSecretNames` of its run back. | Nothing. |
 | 0.11.21: the public repository holds the package at its root. | Nothing. |
 

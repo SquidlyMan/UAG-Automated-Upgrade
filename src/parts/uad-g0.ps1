@@ -716,7 +716,7 @@ function Test-UagAddressInUse {
 # login, per 'host:port' in lower case: 'api' (vSphere 7 and 8, the vSphere
 # Automation API under /api) or 'rest' (vSphere 6.5 to 6.7, the same API
 # under /rest). A vCenter never logged in to reads as 'api'. The 6.x shapes
-# are taken from UAG-Replace and not yet proven (docs/NOT-YET-PROVEN.md,
+# are taken from UAG-Replace and not yet proven (NOT-YET-PROVEN.md,
 # 113-8). They are: the base path /rest; every list filter with the prefix
 # 'filter.'; every answer wrapped in 'value'; the hard power actions as paths
 # (/power/stop, /power/start); the session at /rest/com/vmware/cis/session.
@@ -833,7 +833,7 @@ function Find-UagVCenterVmInFolder {
     # list under 'value'), the matching summaries (name, vm, power_state).
     # The call of 0.11.3 (Test-UagVmInContainer -Filter folders), confirmed on
     # vSphere 8; whether 'folders=' means directly in the folder or anywhere
-    # below it is open (docs/NOT-YET-PROVEN.md, 113-3). Its URI is built here,
+    # below it is open (NOT-YET-PROVEN.md, 113-3). Its URI is built here,
     # as Find-UagVCenterVm builds its own, and it calls nothing but the
     # request guard, so a Verify worker can define it by name. A failed
     # request throws.
@@ -859,7 +859,7 @@ function Get-UagVCenterVmById {
     # The id-first lookup (0.10.0): GET
     # /vcenter/vm/{vm}, the VM detail, read for its name and its power state
     # (source: UAG-Replace; the placement discovery reads the same answer,
-    # docs/NOT-YET-PROVEN.md, 113-1). Returns the shape of a list
+    # NOT-YET-PROVEN.md, 113-1). Returns the shape of a list
     # summary (vm, name, power_state), so a caller treats both alike, or
     # nothing when the answer is HTTP 404: no VM holds this id any more. A VM
     # renamed by this run, or one sharing its name with another VM, is still
