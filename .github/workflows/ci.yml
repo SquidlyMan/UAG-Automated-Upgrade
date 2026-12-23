@@ -22,7 +22,8 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    # A release branch is checked as main is: release.yml takes it to main once every check passed.
+    branches: [main, 'claude/release-*']
   pull_request:
   workflow_dispatch:
 

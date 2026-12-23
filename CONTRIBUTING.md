@@ -86,9 +86,10 @@ a `# Source: <file> v<version>, lines a-b` line. It is never edited by hand:
   archives of a release; a new file a customer needs is named there and in
   `tools/New-UagPackage.ps1`. `SHA256SUMS.txt` and `.github/SHA256SUMS-source.txt`
   are written at each release.
-- **Releases.** The maintainers publish a release as one commit on `main`; once its CI passes on
-  the three systems, `.github/workflows/release.yml` tags it, builds the zip and publishes the
-  GitHub release. A pull request never edits these two records by hand.
+- **Releases.** The maintainers publish a release as one commit on a branch `claude/release-<version>`.
+  Once CI passes there on the three systems, `.github/workflows/release.yml` moves `main` to the commit,
+  tags it, builds the zip and publishes the GitHub release. A release which changes a workflow goes
+  through a pull request instead. A pull request never edits these two records by hand.
 - **No invented appliance behavior.** Match the REST shapes of the published API and say in the
   code comment when a shape is not proven, with the matching line in `NOT-YET-PROVEN.md`.
 - **Omnissa's package stays Omnissa's.** The script runs the stock `uagdeploy.ps1`; no part of
