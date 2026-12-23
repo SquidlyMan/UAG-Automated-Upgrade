@@ -254,7 +254,9 @@ Describe 'The help of 0.10.0' {
     It 'prints within 78 columns, names the version and has the three new pages' {
         $script:HelpRun.ExitCode | Should -Be 0
         @($script:HelpLines | Where-Object { $_.Length -gt 78 }) | Should -BeNullOrEmpty
-        $script:HelpRun.Output | Should -Match 'UAG-Automated-Deploy\.ps1 0\.11\.22 '
+        $version = [regex]::Match([IO.File]::ReadAllText($script:Script), "(?m)^\`$script:Version\s*=\s*'([^']+)'").Groups[1].Value
+        $version | Should -Match '^\d+\.\d+\.\d+$'
+        $script:HelpRun.Output | Should -Match ('UAG-Automated-Deploy\.ps1 ' + [regex]::Escape($version) + ' ')
         foreach ($page in 'GUIDED INPUT', 'PLACEMENT AND THE PREPARED INI', 'VCENTER') { @($script:HelpLines | Where-Object { $_.Trim() -ceq $page }).Count | Should -Be 1 -Because "the page $page" }
     }
     It 'has an entry for each of the twelve new parameters' {
@@ -273,9 +275,9 @@ Describe 'The help of 0.10.0' {
         $script:HelpFlat | Should -Match 'With no console \(a scheduler, a pipe\) or with -NoGuide nothing is asked'
         $script:HelpFlat | Should -Match 'Virtual machine > Edit inventory > Rename' -Because 'the vCenter privilege of the rename'
     }
-    It 'names the author and the three contributors on the ABOUT page' {
-        $script:HelpFlat | Should -Match ([regex]::Escape('Author: Dean Flaming. Contributors: Nguyen Kim (the original scripts the suite grew from), Chad Ingram (placement discovery, -RenameOld and the vCenter 6.x support, taken from his UAG-Replace) and Graeme Gordon (the ideas behind the settings file, -Pick and the passwords of the extra Admin UI users, from his BulkDeployUAG; ideas only, no code was copied).'))
-        $about = $script:HelpFlat.Substring($script:HelpFlat.IndexOf('Author: Dean Flaming.'), 420)
+    It 'names the author and the three contributors on the ABOUT page, and thanks the testers' {
+        $script:HelpFlat | Should -Match ([regex]::Escape('Author: Dean Flaming. Contributors: Nguyen Kim (the original scripts the suite grew from), Chad Ingram (testing, and placement discovery, -RenameOld and the vCenter 6.x support, taken from Chad''s UAG-Replace) and Graeme Gordon (the ideas behind the settings file, -Pick and the passwords of the extra Admin UI users, from Graeme''s BulkDeployUAG; ideas only, no code was copied). Thanks to everyone who tested the tool and sent feedback.'))
+        $about = $script:HelpFlat.Substring($script:HelpFlat.IndexOf('Author: Dean Flaming.'), 480)
         $about | Should -Not -Match '(?i)\b(architect|engineer|manager|director|staff|employee)\b'
     }
 }

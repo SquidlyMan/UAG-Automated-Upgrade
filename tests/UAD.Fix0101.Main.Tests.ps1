@@ -367,9 +367,12 @@ Describe 'UAG-Automated-Deploy.ps1 notes, exit codes and the help page' {
         $f | Should -Not -Match 'Cancelled'
         # The notes of the comment-based help: the head of the assembled script (a built package ships no part file).
         # The date of the release is read once, from the head, and the ABOUT line of the help must carry the same
-        # one: the version below is the one pin a release moves.
-        $head = ([IO.File]::ReadAllText((Join-Path $script:RepoRoot 'UAG-Automated-Deploy.ps1')) -split "`n" | Select-Object -First 60) -join "`n"
-        $release = [regex]::Match($head, 'Version 0\.11\.22 \((\d{4}-\d\d-\d\d)\)')
+        # one. The version is read from the script as well, so a release moves no pin here.
+        $text = [IO.File]::ReadAllText((Join-Path $script:RepoRoot 'UAG-Automated-Deploy.ps1'))
+        $head = ($text -split "`n" | Select-Object -First 60) -join "`n"
+        $version = [regex]::Match($text, "(?m)^\`$script:Version\s*=\s*'([^']+)'").Groups[1].Value
+        $version | Should -Not -BeNullOrEmpty
+        $release = [regex]::Match($head, ('Version ' + [regex]::Escape($version) + ' \((\d{4}-\d\d-\d\d)\)'))
         $release.Success | Should -BeTrue -Because 'the head of the script names the version with the date of its release'
         $f | Should -Match ([regex]::Escape($release.Value + '. The one-script successor')) -Because "the ABOUT line of the help and the head of the script name one date ($($release.Groups[1].Value))"
     }

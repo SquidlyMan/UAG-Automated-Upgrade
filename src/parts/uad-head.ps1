@@ -18,7 +18,7 @@
     parameter on a console, the script asks for what it needs, one question
     at a time, and shows the same run as one command line.
 .NOTES
-    Version 0.11.22 (2026-12-22): the packaged suite; the cycle in blocks;
+    Version 0.11.23 (2026-12-23): the packaged suite; the cycle in blocks;
     guided input, placement discovery and the rename of the old VM.
     CHANGELOG.md next to the script. MIT License, copyright (c) 2026 Dean
     Flaming and contributors: LICENSE next to the script.
@@ -140,7 +140,7 @@ $ErrorActionPreference = 'Stop'
 # from a child are plain text of the child, not progress records, and are
 # shown as before (Write-UagChildOutput).
 $ProgressPreference = 'SilentlyContinue'
-$script:Version    = '0.11.22'
+$script:Version    = '0.11.23'
 $script:ScriptName = 'UAG-Automated-Deploy.ps1'
 $script:Phase      = 5
 $script:Modes      = @{ Export = 0; Verify = 1; Import = 2; Deploy = 3; Cycle = 4 }

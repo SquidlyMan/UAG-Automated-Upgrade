@@ -8,7 +8,7 @@ own `uagdeploy.ps1`, checks each new appliance through its REST API, puts the sa
 and moves the traffic. Every change starts as a dry run, an interrupted run can be resumed, and the
 main passwords are asked for once per run.
 
-**Version 0.11.22** (2026-12-22) | PowerShell 7.3 or later | Windows, macOS and Linux |
+**Version 0.11.23** (2026-12-23) | PowerShell 7.3 or later | Windows, macOS and Linux |
 [MIT License](LICENSE) | [What changed](CHANGELOG.md)
 
 > **Unsupported community tool.** This is not an Omnissa product, and no Omnissa support agreement
@@ -384,9 +384,11 @@ a best-effort basis. Leave out host names, addresses and account names. A securi
 goes there: [SECURITY.md](SECURITY.md) says how to report it privately.
 
 Author: Dean Flaming. Contributors: Nguyen Kim (the original scripts the suite grew from), Chad
-Ingram (placement discovery, `-RenameOld` and the vCenter 6.x support, taken from his UAG-Replace)
-and Graeme Gordon (the ideas behind the settings file, `-Pick` and the passwords of the extra Admin
-UI users, from his BulkDeployUAG; ideas only, no code was copied).
+Ingram (testing, and placement discovery, `-RenameOld` and the vCenter 6.x support, taken from
+Chad's UAG-Replace) and Graeme Gordon (the ideas behind the settings file, `-Pick` and the passwords
+of the extra Admin UI users, from Graeme's BulkDeployUAG; ideas only, no code was copied).
+
+Thanks to everyone who tested the tool and sent feedback.
 
 Omnissa's own documentation: [Unified Access Gateway](https://docs.omnissa.com/) and its
 [REST API](https://github.com/euc-dev/uag-apis).
