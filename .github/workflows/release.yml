@@ -1,19 +1,27 @@
 # Release of UAG-Automated-Deploy: the tag, the package zip and the GitHub
-# release, made once CI has passed on main.
+# release, made once CI has passed on a release branch or on main.
 #
 # Every commit reaching main is a release commit named "UAG-Automated-Deploy <version>".
-# When the ci workflow ends with success for a push to main, this workflow:
-#   1. checks the commit is still the tip of main, its subject names the
-#      version of the script, the ci checks of the commit passed (the three
-#      systems and the network probe pass), and no tag v<version> names
-#      another commit (else it stops with a notice and changes nothing);
+# A maintainer pushes it to the branch claude/release-<version>. When the ci
+# workflow ends with success for this push, or for a push to main, this workflow:
+#   1. checks the subject of the commit names the version of the script, the ci
+#      checks passed (the three systems and the network probe pass), and no tag
+#      v<version> names another commit. A commit of main must still be its tip. A
+#      release branch must be the one of this version, hold release commits of
+#      this version alone, sit directly on top of main, be newer than every
+#      tag, and change no workflow: such a change goes to main through a pull
+#      request. In every other case it stops with a notice and changes nothing;
 #   2. checks every line of SHA256SUMS.txt and .github/SHA256SUMS-source.txt
 #      against the checkout, and the files of a download against the first;
 #   3. builds the package zip with tools/New-UagPackage.ps1;
-#   4. creates the annotated tag v<version> on the commit and pushes it;
+#   4. creates the annotated tag v<version> on the commit and pushes it. For a
+#      release branch the same push moves main forward to the commit: both or
+#      neither, and never by force;
 #   5. publishes the GitHub release with the zip and its .sha256, the notes
 #      taken from the CHANGELOG.md entry of the version;
 #   6. deletes each claude/release-* branch whose content is on main.
+# The commit reaching main is the one ci tested on the branch, so ci does not
+# run again there (a push made with the token of a workflow starts none).
 # A run for a version already tagged on the same commit publishes only what
 # is missing, so a failed run can be run again (Actions, release, Run
 # workflow, on main). Nothing here contacts a UAG, a UEM tenant, an identity
@@ -24,7 +32,7 @@ on:
   workflow_run:
     workflows: [ci]
     types: [completed]
-    branches: [main]
+    branches: [main, 'claude/release-*']
   workflow_dispatch:
 
 permissions:
@@ -38,14 +46,16 @@ concurrency:
 
 jobs:
   release:
-    # Only a successful ci run of a push to main of this repository, or a run
-    # started by hand on main: never the ci run of a pull request or a fork.
+    # Only a successful ci run of a push to main or to a release branch of this
+    # repository, or a run started by hand on main: never the ci run of a pull
+    # request or a fork.
     if: >-
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_run' &&
        github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push' &&
-       github.event.workflow_run.head_branch == 'main' &&
+       (github.event.workflow_run.head_branch == 'main' ||
+        startsWith(github.event.workflow_run.head_branch, 'claude/release-')) &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -54,6 +64,8 @@ jobs:
       checks: read
     env:
       SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+      BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || 'main' }}
+      SUITE: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.check_suite_id || '' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -71,7 +83,11 @@ jobs:
           stop() { echo "::notice::$1"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; }
 
           tip=$(git rev-parse origin/main)
-          [ "$tip" = "$SHA" ] || stop "$SHA is no longer the tip of main ($tip); nothing is released."
+          land=false
+          if [ "$tip" != "$SHA" ]; then
+            [ "$BRANCH" != main ] || stop "$SHA is no longer the tip of main ($tip); nothing is released."
+            land=true
+          fi
 
           # shellcheck disable=SC2016 # the dollar sign is literal: the line reads $script:Version
           version=$(grep -m1 -E '^\$script:Version' UAG-Automated-Deploy.ps1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || true)
@@ -80,7 +96,30 @@ jobs:
           [ "$subject" = "UAG-Automated-Deploy $version" ] ||
             stop "the subject of $SHA ('$subject') is no release commit of $version; nothing is released."
 
-          counts=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" \
+          if [ "$land" = true ]; then
+            case "$BRANCH" in
+              "claude/release-$version" | "claude/release-$version"-*) ;;
+              *) stop "$BRANCH is no release branch of $version; nothing is released." ;;
+            esac
+            at=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+            [ "$at" = "$SHA" ] || stop "$SHA is no longer the tip of $BRANCH (${at:-deleted}); nothing is released."
+            git merge-base --is-ancestor "$tip" "$SHA" ||
+              stop "$BRANCH is not on top of main ($tip); nothing is released."
+            [ -z "$(git rev-list --merges "$tip..$SHA")" ] || stop "$BRANCH holds a merge; nothing is released."
+            others=$(git log --format=%s "$tip..$SHA" | grep -cvxF "UAG-Automated-Deploy $version" || true)
+            [ "$others" = 0 ] || stop "$BRANCH holds $others commit(s) which are no release commit of $version; nothing is released."
+            [ -z "$(git log --format=%H "$tip..$SHA" -- .github/workflows)" ] ||
+              stop "$BRANCH changes a workflow; it goes to main through a pull request, and nothing is released here."
+            latest=$(git tag --list 'v*' | grep -xE 'v[0-9]+\.[0-9]+\.[0-9]+' | cut -c2- | sort -V | tail -n 1 || true)
+            if [ -n "$latest" ] && [ "$(printf '%s\n' "$latest" "$version" | sort -V | tail -n 1)" = "$latest" ]; then
+              stop "$version is not newer than v$latest; nothing is released."
+            fi
+          fi
+
+          # The checks of the ci run which started this one; by hand, every check of the commit.
+          from="commits/$SHA"
+          [ -z "$SUITE" ] || from="check-suites/$SUITE"
+          counts=$(gh api "repos/$GITHUB_REPOSITORY/$from/check-runs?per_page=100" \
             --jq '[.check_runs[] | select(.name | startswith("checks ("))] | "\(length) \([.[] | select(.conclusion == "success")] | length)"')
           read -r total passed <<< "$counts"
           # Four: the three systems and the network probe pass of ci.yml.
@@ -103,10 +142,11 @@ jobs:
             echo "go=true"
             echo "version=$version"
             echo "tag=$tag"
+            echo "land=$land"
             echo "make_tag=$make_tag"
             echo "make_release=$make_release"
           } >> "$GITHUB_OUTPUT"
-          echo "Release $tag of $SHA (tag: $make_tag, release: $make_release)."
+          echo "Release $tag of $SHA (main moves: $land, tag: $make_tag, release: $make_release)."
 
       - name: The tree matches its hashes, and a download holds the package alone
         if: steps.decide.outputs.go == 'true'
@@ -141,18 +181,24 @@ jobs:
           } > "$notes"
           if [ "$(wc -l < "$notes")" -lt 8 ]; then echo "::error::CHANGELOG.md has no entry for $VERSION"; exit 1; fi
 
-      - name: Tag
+      - name: Tag, and land a release branch on main
         if: steps.decide.outputs.go == 'true' && steps.decide.outputs.make_tag == 'true'
         shell: bash
         env:
           TAG: ${{ steps.decide.outputs.tag }}
           VERSION: ${{ steps.decide.outputs.version }}
+          LAND: ${{ steps.decide.outputs.land }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git tag -a "$TAG" -m "UAG-Automated-Deploy $VERSION" "$SHA"
-          git push origin "refs/tags/$TAG"
+          if [ "$LAND" = true ]; then
+            # No force: a main which moved since refuses the push, and with it the tag.
+            git push --atomic origin "$SHA:refs/heads/main" "refs/tags/$TAG"
+          else
+            git push origin "refs/tags/$TAG"
+          fi
 
       - name: Publish the release
         if: steps.decide.outputs.go == 'true' && steps.decide.outputs.make_release == 'true'
@@ -173,6 +219,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git fetch --quiet origin '+refs/heads/main:refs/remotes/origin/main'
           git fetch --quiet --prune origin '+refs/heads/claude/release-*:refs/remotes/origin/claude/release-*' || true
           trees=$(git log --format=%T origin/main)
           for ref in $(git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/claude/release-*'); do
