@@ -6287,9 +6287,11 @@ more reason to keep the switch to the first runs against new appliances.
 ## 16. Support
 
 Unsupported community tool. Author: Dean Flaming. Contributors: Nguyen Kim (the original scripts
-the suite grew from), Chad Ingram (placement discovery, `-RenameOld` and the vCenter 6.x support,
-taken from his UAG-Replace) and Graeme Gordon (the ideas behind the settings file, `-Pick` and the
-passwords of the extra Admin UI users, from his BulkDeployUAG; ideas only, no code was copied).
+the suite grew from), Chad Ingram (testing, and placement discovery, `-RenameOld` and the vCenter
+6.x support, taken from Chad's UAG-Replace) and Graeme Gordon (the ideas behind the settings file,
+`-Pick` and the passwords of the extra Admin UI users, from Graeme's BulkDeployUAG; ideas only, no
+code was copied). Thanks to everyone who tested the tool and sent feedback.
+
 Questions and findings go to the authors through the tool's GitHub repository; `CHANGELOG.md`
 records the changes of each release. Documentation of the appliance: <https://docs.omnissa.com/> (Unified Access Gateway, Deploying
 and Configuring); the admin REST API: <https://github.com/euc-dev/uag-apis>.
@@ -6622,3 +6624,6 @@ has run on a live system yet. An unchanged command line can end differently in t
 | In `results.csv` a cell starting with `=`, `+`, `-` or `@` has an apostrophe in front. | A program reading the file takes the apostrophe off, or reads `results.json`. |
 | A `.csv` workbook: the line numbers of the messages count empty lines, and blanks around a header are removed. An `.xlsx` workbook without the ImportExcel module gives the error of section 13.1. | Save a `.csv` from Excel as "CSV UTF-8". |
 | The guided run keeps the INI folder typed. A missing `HOME` and a log path which cannot be created give a clear message, and `-IniFolder` is ignored in a mode which reads no INI. | Nothing. |
+
+0.11.23 names the testing of a contributor in the credits (section 16) and thanks everyone who tested
+the tool. No command line behaves differently.

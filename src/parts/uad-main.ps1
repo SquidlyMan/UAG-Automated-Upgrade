@@ -1142,14 +1142,15 @@ function Show-Help {
         '9443 to the new appliances'' management addresses; ' +
         'for Cycle, everything Deploy and Import need plus TCP 443 to both health URLs.')
     Write-UiSection 'ABOUT'
-    Write-UiText ('Version ' + $script:Version + ' (2026-12-22). The one-script ' +
+    Write-UiText ('Version ' + $script:Version + ' (2026-12-23). The one-script ' +
         'successor of Export-UAGConfigwithini.ps1, Import-UAGConfig.ps1 and ' +
         'Deploy-UAGFromIniList.ps1 (retired with version 0.6.0). Author: Dean ' +
         'Flaming. Contributors: Nguyen Kim (the original scripts the suite grew ' +
-        'from), Chad Ingram (placement discovery, -RenameOld and the vCenter 6.x ' +
-        'support, taken from his UAG-Replace) and Graeme Gordon (the ideas behind ' +
-        'the settings file, -Pick and the passwords of the extra Admin UI users, ' +
-        'from his BulkDeployUAG; ideas only, no code was copied). Unsupported ' +
+        'from), Chad Ingram (testing, and placement discovery, -RenameOld and the ' +
+        'vCenter 6.x support, taken from Chad''s UAG-Replace) and Graeme Gordon (the ' +
+        'ideas behind the settings file, -Pick and the passwords of the extra Admin ' +
+        'UI users, from Graeme''s BulkDeployUAG; ideas only, no code was copied). ' +
+        'Thanks to everyone who tested the tool and sent feedback. Unsupported ' +
         'community tool. MIT License, copyright (c) 2026 Dean Flaming and ' +
         'contributors (LICENSE next to the script; README.md). Omnissa, Unified ' +
         'Access Gateway, Workspace ONE, Omnissa Access and Horizon are trademarks ' +

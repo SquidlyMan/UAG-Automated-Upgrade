@@ -4,6 +4,14 @@
 Dates are the dates of the release. Every user-visible change gets a line here. An entry with no
 release on the releases page describes an earlier version with no download here.
 
+## UAG-Automated-Deploy.ps1 0.11.23 (2026-12-23)
+
+The credits. Nothing a run does is changed, and there is no new parameter.
+
+- **The credits** name the testing Chad Ingram did, next to the parts taken from UAG-Replace, and
+  thank everyone who tested the tool and sent feedback: on the ABOUT page of `-Help`, in the README
+  and in section 16 of the guide.
+
 ## UAG-Automated-Deploy.ps1 0.11.22 (2026-12-22)
 
 The findings of a review of the whole tool, and a download which holds what a run needs, with the
