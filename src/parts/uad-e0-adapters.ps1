@@ -444,7 +444,9 @@ function Get-UagJwtViaSamlCdp {
     try {
         $cdpBase = "http://127.0.0.1:$debugPort"
         # 0.11.22: both waits of this function are counted in UTC (daylight saving time moves no limit).
-        $deadline = (Get-Date).ToUniversalTime().AddSeconds(20)
+        # 0.11.22: 60 seconds in place of the 20 of the reference: the first start of a browser on
+        # a busy or freshly started computer takes longer than 20.
+        $deadline = (Get-Date).ToUniversalTime().AddSeconds(60)
         $ready = $false
         while ((Get-Date).ToUniversalTime() -lt $deadline) {
             # 0.10.4: -NoProxy, so no proxy of the environment sees a call to the debug port.
@@ -459,7 +461,7 @@ function Get-UagJwtViaSamlCdp {
                 try { $proc.Kill($true) } catch { $null = $_ }
                 if ([object]::ReferenceEquals($shared.Proc, $proc)) { $shared.Proc = $null }
             }
-            throw "Browser CDP did not start within 20 s. Is port $debugPort already in use?"
+            throw "Browser CDP did not start within 60 s. Is port $debugPort already in use?"
         }
 
         # 0.10.4: a browser already open should have taken the login as a new tab. Where the

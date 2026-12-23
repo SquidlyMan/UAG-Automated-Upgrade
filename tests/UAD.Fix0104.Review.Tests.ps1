@@ -251,9 +251,37 @@ Describe 'the closing line says what happened' {
         $cdp = Get-FunctionText 'Get-UagJwtViaSamlCdp'
         $cdp | Should -Match ([regex]::Escape('if ($shared) { $shared.Used = $true }'))
         $cdp | Should -Match ([regex]::Escape('if (-not $live) { $shared.Proc = $proc }'))
-        $i = $cdp.IndexOf('if (-not $ready) {'); $j = $cdp.IndexOf('Browser CDP did not start within 20 s', $i)
+        $i = $cdp.IndexOf('if (-not $ready) {'); $j = $cdp.IndexOf('Browser CDP did not start within 60 s', $i)
         $i | Should -BeGreaterThan 0; $j | Should -BeGreaterThan $i
         $cdp.Substring($i, $j - $i) | Should -Match ([regex]::Escape('$proc.Kill($true)')) -Because 'a browser of the run with no debug port is ended before the failure is thrown'
+    }
+    It 'a browser slow to start is waited for up to 60 seconds, and one which never answers is ended after them (0.11.22)' {
+        # A clock of its own: Start-Sleep moves it, so nothing here waits.
+        $SkipCertificateCheck = $false
+        function Get-Date { if ($args.Count) { return (Microsoft.PowerShell.Utility\Get-Date @args) }; return $script:Clock }
+        function Start-Sleep { param([int]$Milliseconds, [int]$Seconds) $script:Clock = $script:Clock.AddMilliseconds($Milliseconds + 1000 * $Seconds) }
+        function Start-Process {
+            $p = [pscustomobject]@{ HasExited = $false; Killed = $false }
+            $p | Add-Member -MemberType ScriptMethod -Name Kill -Value { $this.Killed = $true; $this.HasExited = $true }
+            $script:Started = $p
+            return $p
+        }
+        function Invoke-RestMethod {
+            if ((Get-Date) -lt $script:PortOpens) { throw 'connection refused' }
+            if ("$args" -match '/json/version') { return [pscustomobject]@{ Browser = 'Stub/1' } }
+            return , @()
+        }
+        $exe = Join-Path $script:Work 'slow-browser'; [IO.File]::WriteAllText($exe, '')
+        $start = [datetime]::new(2026, 1, 1, 0, 0, 0, [DateTimeKind]::Utc)
+        foreach ($case in @(@{ Opens = 45; Text = 'SAML authentication was not completed within 5 minutes' }, @{ Opens = 100000; Text = 'Browser CDP did not start within 60 s' })) {
+            $script:Clock = $start; $script:PortOpens = $start.AddSeconds($case.Opens); $script:Err = ''; $script:Started = $null
+            $script:UagSamlProfileMode = 'Fresh'; $script:UagSamlProfile = $null
+            $null = Out-Lines { try { Get-UagJwtViaSamlCdp -AdminBase 'https://uag1-adm.example.test:9443' -SamlUrl 'https://uag1-adm.example.test:9443/saml' -BrowserExe $exe } catch { $script:Err = $_.Exception.Message } }
+            $script:Err | Should -Match $case.Text -Because "the port opens after $($case.Opens) s"
+            $script:Started.Killed | Should -BeTrue -Because 'the browser of a failed sign-in is ended'
+        }
+        ($script:Clock - $start).TotalSeconds | Should -BeGreaterOrEqual 60
+        ($script:Clock - $start).TotalSeconds | Should -BeLessThan 63
     }
 }
 
