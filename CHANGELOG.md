@@ -23,6 +23,8 @@ full documentation, and nothing else. No new parameter. Nothing of it has run on
 - **An empty state file is an error**, never "not started". State files are written whole (a
   temporary file, then a rename), so a full disk leaves the record of before and an error.
 - **Waits and durations** no longer change with daylight saving time.
+- **A browser slow to start for a SAML sign-in** has 60 seconds to answer, not 20. On a busy or freshly
+  started computer the first sign-in failed with `Browser CDP did not start within 20 s`.
 - **A resume trusts its run folder less.** From a run folder which is not restricted to the current
   user (a share, a link, other accounts) the values its manifest names for the workbook, `-FromRun`,
   `-JsonFolder`, `-UagDeployScript`, `-OvfToolPath`, `-Browser` (a path), `-BrowserProfileDir`,
